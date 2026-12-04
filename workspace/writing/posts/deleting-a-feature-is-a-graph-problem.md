@@ -13,24 +13,24 @@ The feature my branch is named after lived for 92 minutes.
 15:31  refactor: drop the authority pages, split page metadata, and prune docs
 ```
 
-Deleting the pages was easy and I do not regret building them. What I did not expect was the second
-commit being four times the size of the first. A feature is more than the files that implement it;
-it also lives in every other place in the system that references it.
+Deleting the pages was easy, and I do not regret building them. I did not expect the second
+commit to be four times the size of the first. A feature is more than the files that implement it.
+It also lives in every other place in the system that references it.
 
 ## The plan was more URLs
 
 My profile site is one page. Everything a search engine could know about me lived at
 `gocanto.sh/`, competing with itself for every query at once.
 
-The obvious fix is more surfaces. So I built four: a public HTML resume at `/resume`, and
+The obvious fix is more pages. So I built four: a public HTML resume at `/resume`, and
 three expertise pages at `/expertise/regulated-ai-systems`,
-`/expertise/banking-core-modernisation`, and `/expertise/payment-systems`. One canonical
-`Person` entity, each page pointing back at it, each linking out to the articles that
-prove the claim.
+`/expertise/banking-core-modernisation`, and `/expertise/payment-systems`. There was one
+canonical `Person` entity. Each page pointed back at it and linked out to the articles that
+prove its claim.
 
-The machinery was small and I liked it. A store fixture describing the pages, a registry
-resolving path to record, one `AuthorityPage.vue` rendering all four, and the prerender
-step walking the registry instead of a hardcoded list:
+The machinery was small and I liked it. A store fixture described the pages, a registry
+resolved a path to its record, one `AuthorityPage.vue` rendered all four, and the prerender
+step walked the registry instead of a hardcoded list:
 
 ```ts
 const routes = [
@@ -42,8 +42,8 @@ const routes = [
 ];
 ```
 
-Then I read them back as a stranger would. Four thin pages restating a CV I had already
-published, wrapped around links to articles that made the same points better. They read as
+Then I read them back as a stranger would. They were four thin pages that restated a CV I had
+already published, wrapped around links to articles that made the same points better. They read as
 filler rather than evidence, and a reader would notice that faster than a crawler would.
 
 So I deleted them.
@@ -73,17 +73,17 @@ README describing a site that no longer existed. The implementation is only the 
 feature that shows up in the diff.
 
 The compiler caught exactly one of these, the import of the deleted registry. Everything
-else was a string in a Markdown file, a JSON entry, a nav array, a line of prose. The
-tooling that would have caught them is the tooling that treats content as part of the
-build, which mostly does not exist by default.
+else was a string in a Markdown file, a JSON entry, a nav array or a line of prose. Catching
+them takes tooling that treats content as part of the build, and that tooling mostly does
+not exist by default.
 
 ## The guard outlived the feature
 
-The one piece of that work I would build again on purpose is the build guard, because it
+The one piece of that work I would build again is the build guard, because it
 survived the feature it was written for.
 
-The public resume was generated from the same store as my private CV. Same file, one
-curated slice for the web. That is efficient, and it is also how private contact details
+The public resume was generated from the same store as my private CV. It used the same
+file, with one curated slice for the web. That is efficient, and it is also how private contact details
 end up on a public page. So the guard asserts absence:
 
 ```ts
@@ -93,11 +93,11 @@ if (/@gmail\.com|\+65[\s-]*\d{4}[\s-]*\d{4}|>References?</i.test(html)) {
 ```
 
 The first version of that matched my actual phone number, which meant the check that existed
-to keep my number off a public page was carrying my number around in a public repository.
-Matching the shape is a stronger assertion: it fails on any phone number, not just the one I
-remembered to add.
+to keep my number off a public page had put my number in a public repository. Matching the
+shape is a stronger assertion. It fails on any phone number, not only the one I remembered
+to add.
 
-Alongside the ordinary assertions: exactly one `<h1>`, exactly one canonical link, exactly
+The guard also runs the ordinary assertions: exactly one `<h1>`, exactly one canonical link, exactly
 one JSON-LD block, and the page canonicalising to itself rather than to whatever URL I last
 copied from another file.
 
@@ -108,15 +108,15 @@ working when the feature does not.
 
 ## The sitemap got smaller on purpose
 
-The other real decision was to stop advertising the machine-readable surface.
+The other real decision was to stop advertising the machine-readable versions.
 
-`gocanto.sh` serves a Markdown twin of every section plus an `llms.txt` index, which is
-genuinely useful and which I had duly listed in the sitemap: eleven URLs, nine of them
+`gocanto.sh` serves a Markdown twin of every section plus an `llms.txt` index. That is
+useful, and I had listed all of it in the sitemap: eleven URLs, nine of them
 plain-text near-duplicates of one HTML page. I was asking Google to index both versions of
 everything I wrote and then hoping it picked correctly.
 
-The sitemap is now one URL. The Markdown and `llms.txt` are still served, still linked,
-still fetchable, with one header:
+The sitemap is now one URL. The Markdown files and `llms.txt` are still served and linked,
+with one header added:
 
 ```json
 {
@@ -126,7 +126,7 @@ still fetchable, with one header:
 ```
 
 `noindex` keeps them out of the index. `follow` keeps the links inside them working, so
-nothing downstream loses credit for being cited. Anything that actually wants `llms.txt`
+nothing downstream loses credit for being cited. Anything that wants `llms.txt`
 already knows the convention and does not need a sitemap to find it.
 
 A sitemap entry is a request to rank, not a description of what the server serves. Listing
@@ -136,7 +136,7 @@ two versions of one page asks them to compete with each other.
 
 The last change was smaller but had the same shape. The canonical `Person` identifier was
 declared in `structured-data.ts` and again in `page-metadata.ts`. Both were correct that
-afternoon. Nothing anywhere connected them, so the first time one changed I would have
+afternoon. Nothing connected them, so the first time one changed I would have
 shipped two Persons with near-identical names and no way to tell a crawler which was me.
 
 ```ts
@@ -145,7 +145,7 @@ export const SITE_URL = "https://gocanto.sh/";
 export const PERSON_ID = `${SITE_URL}#person`;
 ```
 
-One file, imported by both. Entity resolution is the entire point of structured data, and
+It now lives in one file, imported by both. Entity resolution is the point of structured data, and
 you cannot resolve to one entity from two definitions that are only equal by coincidence.
 
 ## What it cost
@@ -158,15 +158,15 @@ script-src 'self' https://va.vercel-scripts.com
 connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com
 ```
 
-Two hosts I do not control, executing on my origin, because I wanted to know whether any of
-this works. That is a real cost and I would rather write it down than let it slide in under
-a commit named "add analytics". If the numbers turn out not to change a decision I make,
-the honest move is to take the hosts back out.
+Two hosts I do not control now run scripts on my origin, because I wanted to know whether any
+of this works. That is a real cost, and I would rather write it down than hide it in a commit
+named "add analytics". If the numbers do not change a decision I make, I should take the
+hosts back out.
 
 ## What the second commit showed
 
 The 92 minutes were not the mistake. Building the pages is how I found out they were
-filler; I could have argued about it for a week instead and been less sure.
+filler. I could have argued about it for a week instead and been less sure.
 
 The lesson is in the second commit:
 
@@ -182,9 +182,9 @@ The lesson is in the second commit:
   diverge, and nothing will tell you when they do.
 
 The version with four extra pages would have deployed cleanly: green build, valid markup,
-clean Lighthouse, a sitemap full of URLs. It just would have been four more pages of me
-claiming to be good at things, in a repository whose whole premise is that the writing is
-the proof.
+clean Lighthouse, a sitemap full of URLs. It would also have been four more pages of me
+claiming to be good at things, in a repository whose premise is that the writing is the
+proof.
 
 ---
 
