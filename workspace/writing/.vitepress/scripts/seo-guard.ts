@@ -16,6 +16,7 @@ class WritingSeoGuard {
             .sort();
 
         const canonicals = new Set<string>();
+        const modifiedDates = new Map<string, string>();
 
         for (const file of pages) {
             const html = await readFile(
@@ -52,8 +53,27 @@ class WritingSeoGuard {
                 );
             }
 
+            this.assertCount(
+                html,
+                /<meta property="og:image" content="https:\/\/[^"]+">/g,
+                1,
+                file,
+                "og:image",
+            );
+            this.assertCount(
+                html,
+                /<meta property="og:image:alt" content="[^"]+">/g,
+                1,
+                file,
+                "og:image:alt",
+            );
+
             if (file !== "index.html" && !html.includes('"@type":"BlogPosting"')) {
                 throw new Error(`[writing-seo-guard] ${file} is missing BlogPosting JSON-LD`);
+            }
+
+            if (file !== "index.html" && !html.includes('"@type":"BreadcrumbList"')) {
+                throw new Error(`[writing-seo-guard] ${file} is missing BreadcrumbList JSON-LD`);
             }
 
             if (file !== "index.html") {
@@ -88,9 +108,59 @@ class WritingSeoGuard {
             }
 
             canonicals.add(canonical);
+
+            const modified = html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/)?.[1];
+
+            if (modified) {
+                modifiedDates.set(canonical, modified);
+            }
         }
 
+        await this.assertSitemap(canonicals, modifiedDates);
+
         console.log(`[writing-seo-guard] verified ${pages.length} canonical writing pages`);
+    }
+
+    /**
+     * The sitemap must list exactly the canonical pages, and each post's
+     * `lastmod` must be the `dateModified` date the page itself publishes.
+     */
+    private async assertSitemap(
+        canonicals: ReadonlySet<string>,
+        modifiedDates: ReadonlyMap<string, string>,
+    ): Promise<void> {
+        const xml = await readFile(
+            join(this.distDir, "sitemap.xml"),
+            "utf8",
+        );
+
+        const entries = [
+            ...xml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g),
+        ];
+
+        const locs = new Set(entries.map((entry) => entry[1]));
+
+        for (const canonical of canonicals) {
+            if (!locs.has(canonical)) {
+                throw new Error(`[writing-seo-guard] sitemap.xml is missing ${canonical}`);
+            }
+        }
+
+        for (const [, loc, lastmod] of entries) {
+            if (!loc || !canonicals.has(loc)) {
+                throw new Error(
+                    `[writing-seo-guard] sitemap.xml lists ${loc}, which is not a canonical page`,
+                );
+            }
+
+            const modified = modifiedDates.get(loc);
+
+            if (modified && lastmod?.slice(0, 10) !== modified) {
+                throw new Error(
+                    `[writing-seo-guard] sitemap.xml dates ${loc} ${lastmod ?? "(none)"}; the page says ${modified}`,
+                );
+            }
+        }
     }
 
     private assertCount(

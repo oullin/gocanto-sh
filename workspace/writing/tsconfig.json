@@ -32,7 +32,9 @@
             "#writing/search/index-search": ["./.vitepress/search/index-search.ts"],
             "#writing/search/semantic": ["./.vitepress/search/semantic.ts"],
             "#writing/seo": ["./.vitepress/seo/index.ts"],
+            "#writing/seo/font-preloads": ["./.vitepress/seo/font-preloads.ts"],
             "#writing/seo/head": ["./.vitepress/seo/head.ts"],
+            "#writing/seo/sitemap-dates": ["./.vitepress/seo/sitemap-dates.ts"],
             "#writing/*": ["./.vitepress/*"]
         }
     },

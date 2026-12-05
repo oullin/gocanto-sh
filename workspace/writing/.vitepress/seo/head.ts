@@ -12,7 +12,9 @@ export class WritingSeoHead {
     private static readonly siteUrl = "https://writing.gocanto.sh";
     private static readonly profileUrl = "https://gocanto.sh/";
     private static readonly authorId = "https://gocanto.sh/#person";
+    private static readonly blogId = `${WritingSeoHead.siteUrl}/#blog`;
     private static readonly defaultImage = `${WritingSeoHead.siteUrl}/og-image.png`;
+    private static readonly defaultImageAlt = "Portrait of Gustavo Ocanto";
     private readonly input: WritingSeoInput;
 
     public constructor(input: WritingSeoInput) {
@@ -34,13 +36,14 @@ export class WritingSeoHead {
             ["meta", { property: "og:title", content: title }],
             ["meta", { property: "og:description", content: description }],
             ["meta", { property: "og:image", content: image }],
-            ["meta", { property: "og:image:alt", content: `${title} — Gustavo Ocanto` }],
+            ...this.imageDetails(),
             ["meta", { name: "twitter:card", content: "summary_large_image" }],
             ["meta", { name: "twitter:site", content: "@gocanto" }],
             ["meta", { name: "twitter:creator", content: "@gocanto" }],
             ["meta", { name: "twitter:title", content: title }],
             ["meta", { name: "twitter:description", content: description }],
             ["meta", { name: "twitter:image", content: image }],
+            ["meta", { name: "twitter:image:alt", content: this.imageAlt() }],
         ];
 
         if (article) {
@@ -83,7 +86,7 @@ export class WritingSeoHead {
             return {
                 "@context": "https://schema.org",
                 "@type": "Blog",
-                "@id": `${WritingSeoHead.siteUrl}/#blog`,
+                "@id": WritingSeoHead.blogId,
                 url: this.canonicalUrl(),
                 name: this.input.title,
                 description: this.input.description,
@@ -95,20 +98,74 @@ export class WritingSeoHead {
 
         return {
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "@id": `${this.canonicalUrl()}#article`,
-            mainEntityOfPage: this.canonicalUrl(),
-            url: this.canonicalUrl(),
-            headline: this.input.title,
-            description: this.input.description,
-            image: this.imageUrl(),
-            datePublished: this.date("date"),
-            dateModified: this.date("updated") ?? this.date("date"),
-            author,
-            publisher: author,
-            keywords: this.tags().join(", "),
-            inLanguage: "en-US",
+            "@graph": [
+                {
+                    "@type": "BlogPosting",
+                    "@id": `${this.canonicalUrl()}#article`,
+                    mainEntityOfPage: this.canonicalUrl(),
+                    url: this.canonicalUrl(),
+                    headline: this.input.title,
+                    description: this.input.description,
+                    image: this.imageUrl(),
+                    datePublished: this.date("date"),
+                    dateModified: this.date("updated") ?? this.date("date"),
+                    author,
+                    publisher: author,
+                    isPartOf: { "@id": WritingSeoHead.blogId },
+                    keywords: this.tags().join(", "),
+                    inLanguage: "en-US",
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "@id": `${this.canonicalUrl()}#breadcrumb`,
+                    itemListElement: [
+                        {
+                            "@type": "ListItem",
+                            position: 1,
+                            name: "Writing",
+                            item: `${WritingSeoHead.siteUrl}/`,
+                        },
+                        {
+                            "@type": "ListItem",
+                            position: 2,
+                            name: this.input.title,
+                            item: this.canonicalUrl(),
+                        },
+                    ],
+                },
+            ],
         };
+    }
+
+    /**
+     * Size and type tags for the shared social card. A post's own image has an
+     * unknown size, so it gets only the alt text.
+     */
+    private imageDetails(): HeadConfig[] {
+        const details: HeadConfig[] = [];
+
+        if (!this.hasOwnImage()) {
+            details.push(
+                ["meta", { property: "og:image:type", content: "image/png" }],
+                ["meta", { property: "og:image:width", content: "1200" }],
+                ["meta", { property: "og:image:height", content: "630" }],
+            );
+        }
+
+        details.push(["meta", { property: "og:image:alt", content: this.imageAlt() }]);
+
+        return details;
+    }
+
+    /** The shared card is a portrait, so its alt text describes the portrait. */
+    private imageAlt(): string {
+        return this.hasOwnImage() ? this.input.title : WritingSeoHead.defaultImageAlt;
+    }
+
+    private hasOwnImage(): boolean {
+        const value = this.input.frontmatter.image;
+
+        return typeof value === "string" && value.trim() !== "";
     }
 
     private canonicalUrl(): string {
@@ -131,7 +188,7 @@ export class WritingSeoHead {
     private imageUrl(): string {
         const value = this.input.frontmatter.image;
 
-        if (typeof value !== "string" || value.trim() === "") {
+        if (!this.hasOwnImage() || typeof value !== "string") {
             return WritingSeoHead.defaultImage;
         }
 
