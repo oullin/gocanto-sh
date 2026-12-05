@@ -1,31 +1,33 @@
 /* ---------- Workflow hero ---------- */
 
 .wf-hero {
-    --wf-bg: oklch(1 0 0);
-    --wf-ink: oklch(0.145 0 0);
-    --wf-muted: oklch(0.44 0 0);
-    --wf-line: oklch(0 0 0 / 0.12);
-    --wf-card: oklch(0.97 0 0);
-    --wf-card-soft: oklch(0 0 0 / 0.045);
-    --wf-blue: oklch(0.5 0.15 238);
-    --wf-orange: oklch(0.55 0.16 55);
-    --wf-badge-border: oklch(0 0 0 / 0.18);
-    --wf-badge-bg: oklch(0 0 0 / 0.06);
-    --wf-focus: oklch(0 0 0 / 0.35);
-    --wf-focus-blue: oklch(0.5 0.15 243);
-    --wf-tab-active-bg: oklch(0 0 0 / 0.08);
-    --wf-tab-active-border: oklch(0 0 0 / 0.3);
-    --wf-node-line: oklch(0 0 0 / 0.3);
-    --wf-canvas-veil: oklch(1 0 0 / 0.3);
-    --wf-dot: oklch(0 0 0 / 0.08);
-    --wf-chip-bg: oklch(0.94 0 0);
-    --wf-hover-bg: oklch(0 0 0 / 0.05);
-    --wf-ink-soft: oklch(0.32 0 0);
+    --wf-bg: #fdfdfc;
+    --wf-ink: #21201c;
+    --wf-muted: #63635e;
+    --wf-line: #e3e0d8;
+    --wf-card: #f2f0ea;
+    --wf-card-soft: rgb(33 32 28 / 0.045);
+    --wf-blue: #2457c5;
+    --wf-orange: #b23d1c;
+    --wf-badge-border: rgb(33 32 28 / 0.18);
+    --wf-badge-bg: rgb(33 32 28 / 0.06);
+    --wf-focus: rgb(33 32 28 / 0.35);
+    --wf-focus-blue: #2457c5;
+    --wf-tab-active-bg: rgb(33 32 28 / 0.08);
+    --wf-tab-active-border: rgb(33 32 28 / 0.3);
+    --wf-node-line: rgb(33 32 28 / 0.3);
+    --wf-canvas-veil: rgb(253 253 252 / 0.3);
+    --wf-dot: rgb(33 32 28 / 0.08);
+    --wf-chip-bg: #f2f0ea;
+    --wf-hover-bg: rgb(33 32 28 / 0.05);
+    --wf-ink-soft: #3d3c37;
     --wf-card-shadow:
-        0 16px 32px oklch(0 0 0 / 0.12),
-        inset 0 1px 0 oklch(1 0 0 / 0.7);
-    --wf-cta-highlight: oklch(1 0 0 / 0.25);
-    --wf-cta-shadow: oklch(0 0 0 / 0.2);
+        0 16px 32px rgb(33 32 28 / 0.12),
+        inset 0 1px 0 rgb(255 255 255 / 0.7);
+    --wf-cta-highlight: rgb(255 255 255 / 0.25);
+    --wf-cta-shadow: rgb(33 32 28 / 0.2);
+    /* The ollin.sh product colours hara, toku and kuda, then its accent. */
+    --wf-cta-gradient: linear-gradient(90deg, #d8512e, #6b7a3a, #2457c5, #9b2f9e, #d8512e);
     width: 100%;
     overflow: hidden;
     background: var(--wf-bg);
@@ -34,31 +36,32 @@
 }
 
 :root[data-theme="dark"] .wf-hero {
-    --wf-bg: oklch(0.085 0 0);
-    --wf-ink: oklch(0.985 0 0);
-    --wf-muted: oklch(0.66 0 0);
-    --wf-line: oklch(1 0 0 / 0.12);
-    --wf-card: oklch(0.16 0 0);
-    --wf-card-soft: oklch(1 0 0 / 0.055);
-    --wf-blue: oklch(0.72 0.16 238);
-    --wf-orange: oklch(0.72 0.18 55);
-    --wf-badge-border: oklch(1 0 0 / 0.18);
-    --wf-badge-bg: oklch(1 0 0 / 0.08);
-    --wf-focus: oklch(1 0 0 / 0.2);
-    --wf-focus-blue: oklch(0.74 0.17 243);
-    --wf-tab-active-bg: oklch(1 0 0 / 0.12);
-    --wf-tab-active-border: oklch(1 0 0 / 0.32);
-    --wf-node-line: oklch(1 0 0 / 0.24);
-    --wf-canvas-veil: oklch(0.085 0 0 / 0.3);
-    --wf-dot: oklch(1 0 0 / 0.12);
-    --wf-chip-bg: oklch(0.18 0 0);
-    --wf-hover-bg: oklch(1 0 0 / 0.06);
-    --wf-ink-soft: oklch(0.86 0 0);
+    --wf-bg: #141311;
+    --wf-ink: #f2f0ea;
+    --wf-muted: #a9a69c;
+    --wf-line: rgb(247 245 240 / 0.12);
+    --wf-card: #21201c;
+    --wf-card-soft: rgb(247 245 240 / 0.055);
+    --wf-blue: #bcd0ff;
+    --wf-orange: #f6c7b8;
+    --wf-badge-border: rgb(247 245 240 / 0.18);
+    --wf-badge-bg: rgb(247 245 240 / 0.08);
+    --wf-focus: rgb(247 245 240 / 0.2);
+    --wf-focus-blue: #bcd0ff;
+    --wf-tab-active-bg: rgb(247 245 240 / 0.12);
+    --wf-tab-active-border: rgb(247 245 240 / 0.32);
+    --wf-node-line: rgb(247 245 240 / 0.24);
+    --wf-canvas-veil: rgb(20 19 17 / 0.3);
+    --wf-dot: rgb(247 245 240 / 0.12);
+    --wf-chip-bg: #24231f;
+    --wf-hover-bg: rgb(247 245 240 / 0.06);
+    --wf-ink-soft: #e3e0d8;
     --wf-card-shadow:
-        0 16px 32px oklch(0 0 0 / 0.35),
-        inset 0 1px 0 oklch(1 0 0 / 0.04);
-    --wf-cta-highlight: oklch(1 0 0 / 0.5);
-    --wf-cta-shadow: oklch(0 0 0 / 0.45);
+        0 16px 32px rgb(0 0 0 / 0.35),
+        inset 0 1px 0 rgb(255 255 255 / 0.04);
+    --wf-cta-highlight: rgb(255 255 255 / 0.5);
+    --wf-cta-shadow: rgb(0 0 0 / 0.45);
+    --wf-cta-gradient: linear-gradient(90deg, #f6c7b8, #cfd8a8, #bcd0ff, #d68fd8, #f6c7b8);
 }
 
 .wf-hero__intro {
@@ -169,7 +172,7 @@
     background-image:
         linear-gradient(var(--wf-ink), var(--wf-ink)),
         linear-gradient(var(--wf-ink) 30%, rgba(0, 0, 0, 0)),
-        linear-gradient(90deg, #ff4242, #a1ff42, #42a1ff, #42d0ff, #a142ff) !important;
+        var(--wf-cta-gradient) !important;
     box-shadow:
         inset 0 1px 1px var(--wf-cta-highlight),
         0 2px 10px var(--wf-cta-shadow);
@@ -185,7 +188,7 @@
     z-index: -1;
     width: 100%;
     height: 20%;
-    background-image: linear-gradient(90deg, #ff4242, #a1ff42, #42a1ff, #42d0ff, #a142ff);
+    background-image: var(--wf-cta-gradient);
     background-size: 200%;
     filter: blur(10px);
     animation: rainbow 2s linear infinite;

@@ -85,7 +85,7 @@ defineEmits<{
     gap: 4px;
     padding: 3px 8px;
     border-radius: 999px;
-    background: hsl(38 92% 50% / 0.14);
+    background: var(--amber-bg);
     color: var(--accent-amber);
     font-size: 10px;
     font-weight: 600;

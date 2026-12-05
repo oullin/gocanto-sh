@@ -4,6 +4,7 @@ import { defineConfig } from "vitepress";
 import { join } from "node:path";
 
 import { WritingBundle } from "#writing/bundle";
+import { CodeTheme } from "#writing/code-theme";
 import { RssFeed } from "#writing/rss";
 import { WritingSeoHead } from "#writing/seo";
 
@@ -51,6 +52,12 @@ export default defineConfig({
     srcExclude: ["README.md"],
     rewrites: {
         "posts/:slug.md": ":slug.md",
+    },
+
+    // Syntax colours come from the ollin.sh palette, the same source as
+    // theme/style.css.
+    markdown: {
+        theme: CodeTheme.themes(),
     },
 
     lastUpdated: true,
