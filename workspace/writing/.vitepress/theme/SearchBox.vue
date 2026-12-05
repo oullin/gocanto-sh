@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import { VPNavBarSearch } from "vitepress/theme";
+import { VPNavBarSearch } from "vitepress/theme-without-fonts";
 import { SemanticSearch } from "#writing/search";
 import type { Nullable, SearchHit } from "#writing/search";
 

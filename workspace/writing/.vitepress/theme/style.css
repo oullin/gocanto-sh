@@ -43,8 +43,8 @@
     --wr-site-link: #3d3c37;
     --wr-selection-ink: #21201c;
 
-    --wr-sans: "IBM Plex Sans", system-ui, sans-serif;
-    --wr-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --wr-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif;
+    --wr-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, Menlo, monospace;
 
     /* VitePress bridge */
     --vp-font-family-base: var(--wr-sans);

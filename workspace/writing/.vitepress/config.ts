@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { WritingBundle } from "#writing/bundle";
 import { CodeTheme } from "#writing/code-theme";
 import { RssFeed } from "#writing/rss";
-import { WritingSeoHead } from "#writing/seo";
+import { FontPreloads, SitemapDates, WritingSeoHead } from "#writing/seo";
 
 const SITE_URL = "https://writing.gocanto.sh";
 
@@ -60,9 +60,16 @@ export default defineConfig({
         theme: CodeTheme.theme(),
     },
 
-    lastUpdated: true,
+    // Sitemap dates come from post frontmatter, the same dates the pages show
+    // and put in their JSON-LD. Git timestamps would date every post to the
+    // last commit that touched it, copy edits included.
     sitemap: {
         hostname: SITE_URL,
+        transformItems: async (items) => {
+            const { default: loader } = await import("#writing/posts-data");
+
+            return new SitemapDates(await loader.load()).apply(items);
+        },
     },
 
     head: [
@@ -76,25 +83,18 @@ export default defineConfig({
                 href: `${SITE_URL}${RssFeed.PATH}`,
             },
         ],
-        // Design fonts: IBM Plex Sans (body) + JetBrains Mono (chrome/code).
-        ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
-        ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
-        [
-            "link",
-            {
-                rel: "stylesheet",
-                href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap",
-            },
-        ],
     ],
 
-    transformHead({ pageData, description }) {
-        return new WritingSeoHead({
-            relativePath: pageData.relativePath,
-            title: pageData.title,
-            description,
-            frontmatter: pageData.frontmatter,
-        }).build();
+    transformHead({ pageData, description, assets }) {
+        return [
+            ...FontPreloads.links(assets),
+            ...new WritingSeoHead({
+                relativePath: pageData.relativePath,
+                title: pageData.title,
+                description,
+                frontmatter: pageData.frontmatter,
+            }).build(),
+        ];
     },
 
     themeConfig: {

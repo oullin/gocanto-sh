@@ -95,4 +95,63 @@ describe("WritingSeoHead", () => {
         expect(jsonLd).toContain('"datePublished":"2026-07-18"');
         expect(jsonLd).toContain('"dateModified":"2026-07-22"');
     });
+
+    it("links each post to the blog and adds a breadcrumb trail", () => {
+        const head = new WritingSeoHead({
+            relativePath: "posts/signed-webhooks.md",
+            title: "Signed webhooks done right",
+            description: "Signatures, freshness, and idempotency.",
+            frontmatter: { date: "2026-07-18" },
+        }).build();
+
+        const jsonLd = JSON.parse(String(head.find((entry) => entry[0] === "script")?.[2]));
+        const [article, breadcrumb] = jsonLd["@graph"];
+
+        expect(article.isPartOf).toEqual({ "@id": "https://writing.gocanto.sh/#blog" });
+        expect(breadcrumb["@type"]).toBe("BreadcrumbList");
+        expect(
+            breadcrumb.itemListElement.map((item: { item: string }) => item.item),
+        ).toEqual([
+            "https://writing.gocanto.sh/",
+            "https://writing.gocanto.sh/signed-webhooks",
+        ]);
+    });
+
+    it("describes the shared social card with its size, type and alt text", () => {
+        const head = new WritingSeoHead({
+            relativePath: "index.md",
+            title: "Gustavo Ocanto: Writing",
+            description: "Field notes.",
+            frontmatter: {},
+        }).build();
+
+        const serialized = JSON.stringify(head);
+
+        expect(serialized).toContain('"property":"og:image:width","content":"1200"');
+        expect(serialized).toContain('"property":"og:image:height","content":"630"');
+        expect(serialized).toContain('"property":"og:image:type","content":"image/png"');
+        expect(serialized).toContain(
+            '"property":"og:image:alt","content":"Portrait of Gustavo Ocanto"',
+        );
+        expect(serialized).toContain(
+            '"name":"twitter:image:alt","content":"Portrait of Gustavo Ocanto"',
+        );
+    });
+
+    it("leaves the size off a post's own image and uses the title as alt text", () => {
+        const head = new WritingSeoHead({
+            relativePath: "posts/signed-webhooks.md",
+            title: "Signed webhooks done right",
+            description: "Signatures, freshness, and idempotency.",
+            frontmatter: { date: "2026-07-18", image: "/images/webhooks.png" },
+        }).build();
+
+        const serialized = JSON.stringify(head);
+
+        expect(serialized).toContain("https://writing.gocanto.sh/images/webhooks.png");
+        expect(serialized).not.toContain("og:image:width");
+        expect(serialized).toContain(
+            '"property":"og:image:alt","content":"Signed webhooks done right"',
+        );
+    });
 });

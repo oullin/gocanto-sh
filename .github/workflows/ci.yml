@@ -15,7 +15,8 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                task: [format:check, lint, typecheck, test]
+                # build runs both SEO guards and the bundle guard on the built sites.
+                task: [format:check, lint, typecheck, test, build]
         name: ${{ matrix.task }}
         steps:
             - name: Checkout
