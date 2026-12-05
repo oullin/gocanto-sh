@@ -28,7 +28,7 @@ const paragraphs = data.paragraphs.map((paragraph) => HtmlSanitizer.sanitizeInli
                 </h2>
                 <p class="lede">
                     <span :class="{ 'sk-shimmer': !ready }">
-                        The short version, in plain English. No buzzwords.
+                        This is the short version, in plain English and without buzzwords.
                     </span>
                 </p>
                 <div class="note">

@@ -26,22 +26,20 @@ export const supportingSkills = [
         uuid: "f6a1b2c3-d4e5-2345-6789-0abcdef12345",
         percentage: 95,
         item: "PHP",
-        description:
-            "A popular general-purpose scripting language that is especially suited to web development.",
+        description: "A general-purpose scripting language suited to web development.",
     },
     {
         uuid: "a1b2c3d4-e5f6-3456-7890-abcdef123456",
         percentage: 95,
         item: "Cloud Cost Optimisation",
-        description:
-            "The process of reducing cloud spending without negatively impacting performance or reliability.",
+        description: "Reducing cloud spending without hurting performance or reliability.",
     },
     {
         uuid: "d4e5f6a1-b2c3-6789-0123-def123456789",
         percentage: 95,
         item: "Complex 3rd Party System Integrations",
         description:
-            "Stripe, Adyen, NETS, PayPal, WeChat, PayDollar, schema registries, banking cores. Contract tests, failover paths, idempotent sync jobs, checkout that doesn't fall over.",
+            "Integrations with Stripe, Adyen, NETS, PayPal, WeChat, PayDollar, schema registries and banking cores, using contract tests, failover paths and idempotent sync jobs so checkout keeps working.",
     },
     {
         uuid: "e5f6a1b2-c3d4-7890-1234-ef1234567890",
@@ -76,7 +74,7 @@ export const supportingSkills = [
         percentage: 85,
         item: "Vue.js",
         description:
-            "A progressive JavaScript framework used for building user interfaces and single-page applications.",
+            "A JavaScript framework for building user interfaces and single-page applications.",
     },
     {
         uuid: "d4e5f6a1-b2c3-2345-6789-456789012345",
@@ -90,7 +88,7 @@ export const supportingSkills = [
         percentage: 80,
         item: "PostgreSQL",
         description:
-            "A powerful, open-source object-relational database system known for its reliability and features.",
+            "An open-source object-relational database system known for its reliability and feature set.",
     },
     {
         uuid: "f6a1b2c3-d4e5-4567-8901-678901234567",
@@ -123,15 +121,13 @@ export const supportingSkills = [
         uuid: "d4e5f6a1-b2c3-8901-2345-012345678901",
         percentage: 55,
         item: "Nuxt.JS",
-        description:
-            "An intuitive Vue framework for creating server-rendered applications and static sites.",
+        description: "A Vue framework for creating server-rendered applications and static sites.",
     },
     {
         uuid: "e5f6a1b2-c3d4-9012-3456-123456789012",
         percentage: 95,
         item: "Laravel",
-        description:
-            "A PHP web application framework with expressive, elegant syntax for web development.",
+        description: "A PHP web application framework with an expressive syntax.",
     },
     {
         uuid: "f6a1b2c3-d4e5-0123-4567-234567890123",
@@ -144,7 +140,7 @@ export const supportingSkills = [
         uuid: "a1b2c3d4-e5f6-1234-5678-345678901234",
         percentage: 75,
         item: "FastAPI",
-        description: "A modern, high-performance web framework for building APIs with Python.",
+        description: "A high-performance Python web framework for building APIs.",
     },
     {
         uuid: "b2c3d4e5-f6a1-2345-6789-456789012345",
@@ -158,7 +154,7 @@ export const supportingSkills = [
         percentage: 75,
         item: "ETL",
         description:
-            "Extract, Transform, Load; a data integration process for combining data from multiple sources.",
+            "Extract, Transform, Load. A data integration process that combines data from multiple sources.",
     },
     {
         uuid: "d4e5f6a1-b2c3-6789-0123-890123456789",
@@ -206,7 +202,7 @@ export const supportingSkills = [
         percentage: 75,
         item: "SvelteJS",
         description:
-            "A component framework that compiles your code to tiny, framework-less vanilla JS.",
+            "A component framework that compiles components to small, framework-free JavaScript.",
     },
     {
         uuid: "d4e5f6a1-b2c3-0123-4567-234567890123",
@@ -227,7 +223,7 @@ export const supportingSkills = [
         percentage: 85,
         item: "MCP (Model Context Protocol)",
         description:
-            "Building MCP servers and clients that expose tools and resources to agents over a typed protocol. Provider abstraction so models swap without product changes.",
+            "Building MCP servers and clients that expose tools and resources to agents over a typed protocol. A provider abstraction lets models swap without product changes.",
     },
     {
         uuid: "b2c3d4e5-f6a1-4567-8901-678901234567",
@@ -241,20 +237,20 @@ export const supportingSkills = [
         percentage: 95,
         item: "Audit-Trail Architecture",
         description:
-            "Append-only event logs with cryptographic signatures and replay tooling. Compliance designed in at architecture stage, not retrofitted: every step reproducible, every record permanent.",
+            "Append-only event logs with cryptographic signatures and replay tooling. Compliance is designed in at the architecture stage, not retrofitted. Every step is reproducible and every record is permanent.",
     },
     {
         uuid: "9d4e2f7a-8c1b-4530-a692-d3e4f50617c8",
         percentage: 93,
         item: "Idempotency & Retry Design",
         description:
-            "Idempotency keys on every mutating call, retry policies with jitter and Retry-After respect, structured error taxonomies that pattern-match cleanly. Built for at-least-once worlds.",
+            "Idempotency keys on every mutating call, retry policies with jitter that respect Retry-After, and structured error taxonomies that code can pattern-match on. All of it assumes at-least-once delivery.",
     },
     {
         uuid: "4f8a2c1e-5d6b-4739-9b8c-a0d1e2f30415",
         percentage: 88,
         item: "LLM Tooling",
         description:
-            "MCP servers, tool calling, prompt caching, streaming responses, JSON-mode validation. Provider abstraction so models swap without product changes.",
+            "MCP servers, tool calling, prompt caching, streaming responses, JSON-mode validation. A provider abstraction lets models swap without product changes.",
     },
 ] as const satisfies readonly ProfileSkillRecord[];

@@ -210,7 +210,7 @@ export class FixtureMarkdown {
     }
 
     private static renderSkill(skill: ProfileSkillRecord): string {
-        const heading = skill.signature ? `### ${skill.item} ⭐ (signature)` : `### ${skill.item}`;
+        const heading = skill.signature ? `### ${skill.item} (signature)` : `### ${skill.item}`;
         const lines: string[] = [heading];
 
         lines.push(`- Proficiency: ${skill.percentage}%`);
@@ -268,7 +268,7 @@ export class FixtureMarkdown {
 
     private static renderExperience(entry: ExperienceRecord): string {
         const lines: string[] = [
-            `### ${entry.position} — ${entry.company}`,
+            `### ${entry.position} at ${entry.company}`,
             "",
             `- Dates: ${entry.start_date} – ${entry.end_date}`,
             `- Employment: ${entry.employment_type} (${entry.location_type})`,
@@ -303,7 +303,7 @@ export class FixtureMarkdown {
             .join("\n");
 
         return [
-            `### ${rec.person.full_name} — ${rec.person.designation} @ ${rec.person.company}`,
+            `### ${rec.person.full_name}, ${rec.person.designation} at ${rec.person.company}`,
             "",
             `_${FixtureMarkdown.escapeMarkdown(rec.relation)}_`,
             "",

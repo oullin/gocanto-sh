@@ -78,8 +78,8 @@ const isLoading = computed(() => !ready.value || filtering.value);
             </div>
             <div class="projects-head__side">
                 <div class="sub">
-                    Selected systems, packages, and experiments across banking, fintech, ecommerce,
-                    and performance.
+                    These are selected systems, packages and experiments from banking, fintech,
+                    ecommerce and performance work.
                 </div>
                 <Popover v-model:open="popoverOpen">
                     <PopoverTrigger as-child>

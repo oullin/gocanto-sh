@@ -6,7 +6,7 @@ export const otherProjects = [
         language: "Makefile / Docker",
         title: "to-markdown",
         excerpt:
-            "A container-first wrapper around MarkItDown that converts documents to Markdown without requiring a local Python runtime, keeping the tool portable across environments.",
+            "A container-first wrapper around MarkItDown that converts documents to Markdown without requiring a local Python runtime, so the tool stays portable across environments.",
         url: "https://github.com/gocanto/to-markdown",
         is_open_source: true,
         icon: "FileCode2",
@@ -18,7 +18,7 @@ export const otherProjects = [
         language: "Shell",
         title: "dot-files",
         excerpt:
-            "Personal shell and editor dotfiles captured as code, making terminal setup reproducible and easier to evolve across machines without manual drift.",
+            "Personal shell and editor dotfiles kept as code, so terminal setup is reproducible and easier to change across machines without manual drift.",
         url: "https://github.com/gocanto/dot-files",
         is_open_source: true,
         icon: "Terminal",
@@ -30,7 +30,7 @@ export const otherProjects = [
         language: "TypeScript / Workers",
         title: "sasu.sh",
         excerpt:
-            "Annotation infrastructure for AI agents, running on Cloudflare Workers. A signed-HTTP primitive built on Web Crypto is shared by the annotator client, the CLI bridge, and the server's webhook fanout, so every event is authenticated, timestamped against replays, and processed exactly once.",
+            "Annotation infrastructure for AI agents, running on Cloudflare Workers. A signed-HTTP module built on Web Crypto is shared by the annotator client, the CLI bridge, and the server's webhook fanout, so every event is authenticated, timestamped against replays, and processed exactly once.",
         url: "https://sasu.sh/",
         is_open_source: false,
         icon: "PenLine",

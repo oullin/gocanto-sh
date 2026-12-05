@@ -54,9 +54,9 @@ export const eventPipelinesPayload: WorkflowPayload = {
             label: "Input",
             labelIcon: PenLine,
             icon: Cable,
-            title: "Flow Contract",
+            title: "Flow contract",
             description:
-                "Plain-English or YAML definition of event sources, sinks, semantics, and throughput target.",
+                "A plain-English or YAML file defines the event sources, sinks, semantics and throughput target.",
             details: [
                 { text: "Kafka or RabbitMQ source" },
                 { text: "Postgres, webhook, S3, or topic sink" },
@@ -70,7 +70,7 @@ export const eventPipelinesPayload: WorkflowPayload = {
             label: "Generate",
             labelIcon: Wand2,
             icon: DatabaseZap,
-            title: "Consumer + DLQ",
+            title: "Consumer and DLQ",
             description:
                 "kuda.sh generates the Go pipeline with offset handling, idempotent writes, back-pressure, and replay tooling.",
             details: [
@@ -87,8 +87,8 @@ export const eventPipelinesPayload: WorkflowPayload = {
             label: "Operate",
             labelIcon: Clipboard,
             icon: Gauge,
-            title: "Helm + Observability",
-            description: "Deployment and operations are part of the package, not an afterthought.",
+            title: "Helm and observability",
+            description: "The package includes deployment and operations.",
             details: [
                 { text: "Helm chart + values" },
                 { text: "Grafana dashboard JSON" },
@@ -104,7 +104,7 @@ export const eventPipelinesPayload: WorkflowPayload = {
             label: "Output",
             labelIcon: FileText,
             icon: PackageCheck,
-            title: "Recoverable Stream",
+            title: "Recoverable stream",
             description:
                 "The finished system can drain, replay, roll back, and evolve without custom incident scripts.",
             details: [

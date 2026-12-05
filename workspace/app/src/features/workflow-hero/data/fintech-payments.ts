@@ -56,9 +56,9 @@ export const fintechPaymentsPayload: WorkflowPayload = {
             label: "Engineering",
             labelIcon: Wand2,
             icon: ShieldCheck,
-            title: "Payments Discipline",
+            title: "Payments discipline",
             description:
-                "The patterns Gustavo used across Aspire and BeMyGuest become the default integration shape.",
+                "The patterns Gustavo used at Aspire and BeMyGuest become the default for every integration.",
             details: [
                 { text: "Idempotency on mutating calls" },
                 { text: "Webhook signature verification" },
@@ -74,10 +74,10 @@ export const fintechPaymentsPayload: WorkflowPayload = {
             label: "Input",
             labelIcon: PenLine,
             icon: CreditCard,
-            title: "Provider + Stack",
+            title: "Provider and stack",
             titleMeta: "hara.sh",
             description:
-                "Stripe, Adyen, NETS, or a documented provider surface for Go and TypeScript delivery.",
+                "The input is Stripe, Adyen, NETS or any provider with a documented API, delivered in Go and TypeScript.",
             delay: "early",
             position: "center",
         },
@@ -86,7 +86,7 @@ export const fintechPaymentsPayload: WorkflowPayload = {
             label: "Handoff",
             labelIcon: FileText,
             icon: PackageCheck,
-            title: "Sandbox in 30 Minutes",
+            title: "Sandbox in 30 minutes",
             description:
                 "Client engineers receive code, fixtures, docs, hashes, and a complete generation audit log.",
             details: [{ text: "Deliverable zip" }, { text: "SHA256 manifest" }],
@@ -99,7 +99,7 @@ export const fintechPaymentsPayload: WorkflowPayload = {
             label: "Agent",
             labelIcon: Wand2,
             icon: Wand2,
-            title: "Generate Integration",
+            title: "Generate integration",
             description:
                 "hara.sh emits a typed module, client SDK, OpenAPI contract, Postman collection, and sandbox tests.",
             details: [

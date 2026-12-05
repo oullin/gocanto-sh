@@ -45,7 +45,7 @@ defineEmits<{
                     <span v-for="index in 3" :key="index" class="wf-canvas-skeleton__card" />
                 </div>
                 <div v-else class="wf-canvas-status" role="alert">
-                    <p>This workflow could not be loaded.</p>
+                    <p>Couldn't load this workflow.</p>
                     <button type="button" class="underline" @click="$emit('retry')">Retry</button>
                 </div>
             </div>

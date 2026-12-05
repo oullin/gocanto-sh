@@ -34,9 +34,9 @@ export const bankingPayload: WorkflowPayload = {
             label: "Input",
             labelIcon: PenLine,
             icon: Landmark,
-            title: "Legacy Surface",
+            title: "Legacy system",
             description:
-                "One AS/400, VCOS, Java monolith, or core-banking surface is scoped for a fixed pilot.",
+                "One AS/400, VCOS, Java monolith or core-banking system is scoped for a fixed pilot.",
             details: [
                 { text: "Sparse docs + sample records" },
                 { text: "Security and compliance stakeholders" },
@@ -47,12 +47,12 @@ export const bankingPayload: WorkflowPayload = {
         },
         {
             id: "follow-action",
-            label: "Modernize",
+            label: "Modernise",
             labelIcon: Wand2,
             icon: ServerCog,
-            title: "Proxy + Controls",
+            title: "Proxy and controls",
             description:
-                "toku.sh wraps the legacy system with a modern API while preserving auditability and operational control.",
+                "toku.sh wraps the legacy system in a modern API and keeps its audit trail and operational controls in place.",
             details: [
                 { text: "Go reverse proxy + OpenAPI" },
                 { text: "Auth, cache, rate limits, circuit breaker" },
@@ -68,7 +68,7 @@ export const bankingPayload: WorkflowPayload = {
             label: "Output",
             labelIcon: FileText,
             icon: Gauge,
-            title: "Operational Console",
+            title: "Operational console",
             description:
                 "Bank teams get traffic, latency, AS/400 health, audit export, and rollback runbooks.",
             details: [

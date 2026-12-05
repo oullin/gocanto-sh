@@ -231,7 +231,7 @@ const year = new Date().getFullYear();
                     dependencies so the VitePress SEO/build path stays isolated.
                 -->
                 <p class="wr-lede">
-                    Software architect. 20+ years shipping production-grade backends for fintech,
+                    Software architect with 20+ years of shipping production backends for fintech,
                     banking, and e-commerce.
                 </p>
 
@@ -439,8 +439,8 @@ const year = new Date().getFullYear();
                                     </span>
                                 </a>
                                 <p>
-                                    Twenty-plus years building banking, payment, e-commerce, and
-                                    production AI systems in Singapore.
+                                    Gustavo has spent more than twenty years building banking,
+                                    payment, e-commerce and production AI systems in Singapore.
                                 </p>
                             </aside>
 

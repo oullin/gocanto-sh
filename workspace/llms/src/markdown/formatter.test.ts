@@ -178,7 +178,7 @@ describe("FixtureMarkdown.profile", () => {
     });
 
     it("marks signature skills", () => {
-        expect(out).toContain("### Leadership ⭐ (signature)");
+        expect(out).toContain("### Leadership (signature)");
         expect(out).toContain("### Go");
     });
 
@@ -215,7 +215,7 @@ describe("FixtureMarkdown.experience", () => {
     it("strips HTML from summary", () => {
         const out = FixtureMarkdown.experience(experience);
 
-        expect(out).toContain("### Staff Engineer — ACME");
+        expect(out).toContain("### Staff Engineer at ACME");
         expect(out).toContain("Did things.");
         expect(out).not.toMatch(/<[a-z]+>/i);
     });

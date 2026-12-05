@@ -10,7 +10,7 @@ import { WritingSeoHead } from "#writing/seo";
 const SITE_URL = "https://writing.gocanto.sh";
 
 const DESCRIPTION =
-    "First-hand engineering field notes by Gustavo Ocanto on regulated systems, payments, banking modernisation, reliable delivery, and production AI.";
+    "Gustavo Ocanto writes first-hand engineering field notes on regulated systems, payments, banking modernisation, reliable delivery and production AI.";
 
 const rssFeed = new RssFeed({
     loadPosts: async () => {

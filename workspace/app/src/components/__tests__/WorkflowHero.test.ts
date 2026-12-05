@@ -47,7 +47,7 @@ describe("WorkflowHero", () => {
         await vi.waitFor(() => {
             expect(
                 wrapper.text(),
-            ).toContain("Sandbox in 30 Minutes");
+            ).toContain("Sandbox in 30 minutes");
         });
 
         expect(

@@ -18,7 +18,7 @@ export const vueProjects = [
         language: "Vue / JS",
         title: "vuemit",
         excerpt:
-            "A zero-dependency event bus for Vue.js that keeps inter-component communication explicit and out of global state. At release, Vue's built-in event system didn't scale past simple parent-child communication, so vuemit filled the gap with a subscribe/publish API that worked across component trees without a full state management solution. Shipped to npm and used in production on client engagements where Vuex was too much for the problem size.",
+            "A zero-dependency event bus for Vue.js that keeps inter-component communication explicit and out of global state. At release, Vue's built-in event system didn't scale past simple parent-child communication, so vuemit filled the gap with a subscribe/publish API that worked across component trees without a full state management solution. It shipped to npm and was used in production on client engagements where Vuex was too much for the problem size.",
         url: "https://github.com/gocanto/vuemit",
         is_open_source: true,
         icon: "Zap",
@@ -30,7 +30,7 @@ export const vueProjects = [
         language: "Vue / JS",
         title: "google-autocomplete",
         excerpt:
-            "A Vue component that wraps the Google Places Autocomplete API into an accessible, configurable input. It exposes individual address fields, street, city, postcode, and country, as distinct mapped outputs, so consumers don't parse a raw Places response themselves. Country restrictions, field mappings, and bias regions are all configurable via props. It resolves the tension between Google's SDK and Vue's reactivity model with a thin adapter layer.",
+            "A Vue component that wraps the Google Places Autocomplete API into an accessible, configurable input. It exposes the street, city, postcode, and country as separate mapped outputs, so consumers don't parse a raw Places response themselves. Country restrictions, field mappings, and bias regions are all configurable via props. A thin adapter layer connects Google's SDK to Vue's reactivity model.",
         url: "https://github.com/gocanto/google-autocomplete",
         is_open_source: true,
         icon: "MapPin",

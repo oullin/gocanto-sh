@@ -62,7 +62,8 @@ function handleSelect(item: Testimonial) {
                 <h2>Testimonials.</h2>
             </div>
             <div class="sub">
-                Notes from engineers, managers, and founders I've shipped real things with. The
+                These are notes from engineers, managers and founders I've shipped software with.
+                The
                 <span style="color: var(--amber)">highlighted ones</span> are the ones I'd point a
                 recruiter to first.
             </div>

@@ -35,7 +35,8 @@ export const aiPlatformPayload: WorkflowPayload = {
             labelIcon: PenLine,
             icon: Bot,
             title: "Ollin Agent Go",
-            description: "Shared platform for fixed-scope AI delivery in regulated systems.",
+            description:
+                "Ollin Agent Go is a shared platform for fixed-scope AI delivery in regulated systems.",
             details: [
                 { text: "Orchestrator and tool registry" },
                 { text: "Markdown knowledge base loader" },
@@ -51,7 +52,7 @@ export const aiPlatformPayload: WorkflowPayload = {
             label: "Agent",
             labelIcon: Wand2,
             icon: Wand2,
-            title: "Generate, Validate, Replay",
+            title: "Generate, validate, replay",
             description:
                 "Claude handles the first pass, GPT-4 is available as fallback, and validators fail closed before anything ships.",
             details: [
@@ -71,12 +72,12 @@ export const aiPlatformPayload: WorkflowPayload = {
             label: "Deliverable",
             labelIcon: FileText,
             icon: PackageCheck,
-            title: "Reviewable Client Package",
+            title: "Reviewable client package",
             description:
-                "Senior-engineer code, tests, docs, runbooks, and audit evidence delivered as a fixed-scope sprint.",
+                "The client gets senior-engineer code, tests, docs, runbooks and audit evidence from a fixed-scope sprint.",
             details: [
                 { text: "README and API reference" },
-                { text: "Reproducible artifact manifest" },
+                { text: "Reproducible artefact manifest" },
                 { text: "Audit trail for review" },
             ],
             chip: "Production-grade",

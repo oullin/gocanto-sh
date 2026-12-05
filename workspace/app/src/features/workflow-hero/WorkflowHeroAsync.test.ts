@@ -43,9 +43,7 @@ describe("WorkflowHero deferred panels", () => {
 
         expect(
             wrapper.get('[role="alert"]').text(),
-        ).toContain(
-            "This workflow could not be loaded.",
-        );
+        ).toContain("Couldn't load this workflow.");
 
         await wrapper.get('[role="alert"] button').trigger("click");
 
@@ -57,6 +55,6 @@ describe("WorkflowHero deferred panels", () => {
         ).toBe(false);
         expect(
             wrapper.text(),
-        ).toContain("Legacy Surface");
+        ).toContain("Legacy system");
     });
 });
