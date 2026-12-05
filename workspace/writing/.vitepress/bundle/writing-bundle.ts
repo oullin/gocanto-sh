@@ -25,7 +25,7 @@ export class WritingBundle {
 
         return `# Gustavo Ocanto: Writing
 
-> First-hand engineering field notes on regulated systems, payments, banking modernisation, reliable delivery, and production AI.
+> Gustavo Ocanto writes first-hand engineering field notes on regulated systems, payments, banking modernisation, reliable delivery and production AI.
 
 ## Author
 

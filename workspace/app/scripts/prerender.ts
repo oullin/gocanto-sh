@@ -16,7 +16,7 @@ const appRoot = resolve(__dirname, "..");
 const ssrOutDir = resolve(appRoot, ".prerender-ssr");
 const ssrEntryFile = "entry-server.js";
 const distIndex = resolve(appRoot, "dist/index.html");
-const rootTitle = "Gustavo Ocanto — Software Architect for Regulated Systems";
+const rootTitle = "Gustavo Ocanto: Software Architect for Regulated Systems";
 const rootDescription = bio.data.summary;
 
 console.log("[prerender] building SSR bundle…");
