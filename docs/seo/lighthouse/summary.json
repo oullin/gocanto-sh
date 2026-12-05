@@ -1,0 +1,480 @@
+{
+  "tool": "Lighthouse 13.0.2, headless Chrome, default throttling (mobile: simulated slow 4G and 4x CPU; desktop: --preset=desktop)",
+  "method": "Three runs per page and form factor. The run with the median performance score is reported.",
+  "live": {
+    "source": "https://gocanto.sh and https://writing.gocanto.sh, live, main at 388df79",
+    "pages": [
+      {
+        "url": "https://gocanto.sh/",
+        "formFactor": "mobile",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 100,
+          "accessibility": 97,
+          "best-practices": 92,
+          "seo": 100
+        },
+        "performanceRuns": [
+          99,
+          100,
+          100
+        ],
+        "metrics": {
+          "fcp": "1.5 s",
+          "lcp": "1.5 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "1.5 s"
+        },
+        "failedAudits": [
+          "errors-in-console",
+          "color-contrast",
+          "label-content-name-mismatch",
+          "inspector-issues",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:15:33.946Z"
+      },
+      {
+        "url": "https://gocanto.sh/",
+        "formFactor": "desktop",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 92,
+          "seo": 100
+        },
+        "performanceRuns": [
+          100,
+          100,
+          100
+        ],
+        "metrics": {
+          "fcp": "0.4 s",
+          "lcp": "0.4 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "0.4 s"
+        },
+        "failedAudits": [
+          "errors-in-console",
+          "label-content-name-mismatch",
+          "inspector-issues",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:16:06.818Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/",
+        "formFactor": "mobile",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 90,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "performanceRuns": [
+          87,
+          90,
+          90
+        ],
+        "metrics": {
+          "fcp": "2.7 s",
+          "lcp": "3.0 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "2.7 s"
+        },
+        "failedAudits": [
+          "first-contentful-paint",
+          "largest-contentful-paint",
+          "color-contrast",
+          "unused-css-rules",
+          "unused-javascript",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:16:39.918Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/",
+        "formFactor": "desktop",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 98,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "performanceRuns": [
+          97,
+          98,
+          98
+        ],
+        "metrics": {
+          "fcp": "0.9 s",
+          "lcp": "0.9 s",
+          "tbt": "0 ms",
+          "cls": "0.001",
+          "si": "0.9 s"
+        },
+        "failedAudits": [
+          "first-contentful-paint",
+          "color-contrast",
+          "unused-css-rules",
+          "unused-javascript",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:17:11.346Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/handling-money-in-php",
+        "formFactor": "mobile",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 93,
+          "accessibility": 96,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "performanceRuns": [
+          93,
+          93,
+          93
+        ],
+        "metrics": {
+          "fcp": "1.8 s",
+          "lcp": "3.0 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "1.8 s"
+        },
+        "failedAudits": [
+          "first-contentful-paint",
+          "largest-contentful-paint",
+          "errors-in-console",
+          "color-contrast",
+          "unused-css-rules",
+          "unused-javascript",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:17:42.926Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/handling-money-in-php",
+        "formFactor": "desktop",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 99,
+          "accessibility": 96,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "performanceRuns": [
+          99,
+          99,
+          99
+        ],
+        "metrics": {
+          "fcp": "0.6 s",
+          "lcp": "0.9 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "0.6 s"
+        },
+        "failedAudits": [
+          "errors-in-console",
+          "color-contrast",
+          "unused-css-rules",
+          "unused-javascript",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:18:14.168Z"
+      }
+    ]
+  },
+  "before": {
+    "source": "writing site built from main at 388df79, served locally with brotli and clean URLs",
+    "pages": [
+      {
+        "url": "https://writing.gocanto.sh/",
+        "formFactor": "mobile",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 92,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "performanceRuns": [
+          91,
+          92,
+          93
+        ],
+        "metrics": {
+          "fcp": "2.7 s",
+          "lcp": "2.7 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "2.7 s"
+        },
+        "failedAudits": [
+          "first-contentful-paint",
+          "largest-contentful-paint",
+          "color-contrast",
+          "unused-css-rules",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:22:08.795Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/",
+        "formFactor": "desktop",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 97,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "performanceRuns": [
+          96,
+          97,
+          98
+        ],
+        "metrics": {
+          "fcp": "1.0 s",
+          "lcp": "1.0 s",
+          "tbt": "0 ms",
+          "cls": "0.001",
+          "si": "1.0 s"
+        },
+        "failedAudits": [
+          "first-contentful-paint",
+          "color-contrast",
+          "unused-css-rules",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:22:29.392Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/handling-money-in-php",
+        "formFactor": "mobile",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 95,
+          "accessibility": 96,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "performanceRuns": [
+          95,
+          95,
+          97
+        ],
+        "metrics": {
+          "fcp": "1.7 s",
+          "lcp": "2.8 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "1.7 s"
+        },
+        "failedAudits": [
+          "largest-contentful-paint",
+          "errors-in-console",
+          "color-contrast",
+          "unused-css-rules",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:23:12.847Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/handling-money-in-php",
+        "formFactor": "desktop",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 100,
+          "accessibility": 96,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "performanceRuns": [
+          100,
+          100,
+          100
+        ],
+        "metrics": {
+          "fcp": "0.5 s",
+          "lcp": "0.8 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "0.5 s"
+        },
+        "failedAudits": [
+          "errors-in-console",
+          "color-contrast",
+          "unused-css-rules",
+          "cache-insight",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:23:33.566Z"
+      }
+    ]
+  },
+  "after": {
+    "source": "writing site built from this branch, served the same way",
+    "pages": [
+      {
+        "url": "https://writing.gocanto.sh/",
+        "formFactor": "mobile",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 96,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "performanceRuns": [
+          96,
+          96,
+          96
+        ],
+        "metrics": {
+          "fcp": "1.8 s",
+          "lcp": "2.5 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "1.8 s"
+        },
+        "failedAudits": [
+          "first-contentful-paint",
+          "largest-contentful-paint",
+          "color-contrast",
+          "unused-css-rules",
+          "image-delivery-insight",
+          "lcp-discovery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:24:04.461Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/",
+        "formFactor": "desktop",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 100,
+          "accessibility": 96,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "performanceRuns": [
+          100,
+          100,
+          100
+        ],
+        "metrics": {
+          "fcp": "0.5 s",
+          "lcp": "0.7 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "0.5 s"
+        },
+        "failedAudits": [
+          "color-contrast",
+          "unused-css-rules",
+          "image-delivery-insight",
+          "lcp-discovery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:24:34.958Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/handling-money-in-php",
+        "formFactor": "mobile",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 97,
+          "accessibility": 96,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "performanceRuns": [
+          97,
+          97,
+          97
+        ],
+        "metrics": {
+          "fcp": "1.5 s",
+          "lcp": "2.5 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "1.5 s"
+        },
+        "failedAudits": [
+          "largest-contentful-paint",
+          "errors-in-console",
+          "color-contrast",
+          "unused-css-rules",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:25:15.257Z"
+      },
+      {
+        "url": "https://writing.gocanto.sh/handling-money-in-php",
+        "formFactor": "desktop",
+        "lighthouse": "13.0.2",
+        "scores": {
+          "performance": 100,
+          "accessibility": 96,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "performanceRuns": [
+          100,
+          100,
+          100
+        ],
+        "metrics": {
+          "fcp": "0.5 s",
+          "lcp": "0.7 s",
+          "tbt": "0 ms",
+          "cls": "0",
+          "si": "0.5 s"
+        },
+        "failedAudits": [
+          "errors-in-console",
+          "color-contrast",
+          "unused-css-rules",
+          "image-delivery-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ],
+        "fetchTime": "2026-12-05T12:25:45.780Z"
+      }
+    ]
+  }
+}
