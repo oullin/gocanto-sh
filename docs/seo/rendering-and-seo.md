@@ -137,9 +137,10 @@ What the numbers say:
   the root of the combined output, which `infra/scripts/assemble-dist.ts`
   keeps empty on purpose.
 - **Console errors that cost "Best practices" points.** On the profile, the
-  CSP blocks the inline theme script because its allowed hash
-  (`sha256-db0LEPBvXf...`) does not match the script. Pull request #70
-  removes that script. On every post, the semantic search client calls
+  CSP blocked the inline theme script because its allowed hash did not match
+  the script. Pull request #70 removed the script, a follow-up removed the
+  hash, and the profile SEO guard now fails the build if an inline script
+  comes back. On every post, the semantic search client calls
   `/api/search/query`, which `vercel.json` does not route anywhere, so it
   returns 404 and the page falls back to tag-based related posts.
 - **Post dates after the copy edit.** If the December copy edit counts as an
