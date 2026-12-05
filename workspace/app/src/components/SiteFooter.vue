@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { links, profile } from "@gocanto/store";
 import { Heart } from "lucide-vue-next";
-import ThemeToggle from "#app/components/ThemeToggle.vue";
 
 type FooterLink = {
     readonly label: string;
@@ -70,7 +69,6 @@ const columns: ReadonlyArray<{ heading: string; links: readonly FooterLink[] }> 
                 </span>
                 <div class="footer-socials">
                     <span>© {{ year }} {{ ownerName }}</span>
-                    <ThemeToggle />
                 </div>
             </div>
         </div>

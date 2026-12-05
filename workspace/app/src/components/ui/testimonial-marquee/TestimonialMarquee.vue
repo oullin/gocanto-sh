@@ -161,10 +161,7 @@ function resumeFromTouch() {
 }
 
 .tm-avatar-skeleton {
-    background: hsl(0 0% 100% / 0.08);
+    background: var(--skeleton);
     animation: sk-pulse 2s ease-in-out infinite;
-}
-:root[data-theme="light"] .tm-avatar-skeleton {
-    background: hsl(0 0% 0% / 0.08);
 }
 </style>

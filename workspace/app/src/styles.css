@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -76,49 +74,56 @@
     line-height: 1.65;
 }
 
+/*
+ * Colour tokens follow the ollin.sh paper palette in oullin/ollin-sh,
+ * src/styles/base.css. The site is light-only, like ollin.sh.
+ */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(0.97 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(0.985 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.145 0 0);
-    --primary-foreground: oklch(0.99 0 0);
-    --secondary: oklch(0 0 0 / 0.055);
-    --secondary-foreground: oklch(0.145 0 0);
-    --muted: oklch(0 0 0 / 0.055);
-    --muted-foreground: oklch(0.44 0 0);
-    --accent: oklch(0 0 0 / 0.075);
-    --accent-foreground: oklch(0.145 0 0);
-    --border: oklch(0 0 0 / 0.12);
-    --ring: oklch(0 0 0 / 0.4);
+    --background: #fdfdfc;
+    --foreground: #21201c;
+    --card: #f2f0ea;
+    --card-foreground: #21201c;
+    --popover: #ffffff;
+    --popover-foreground: #21201c;
+    --primary: #21201c;
+    --primary-foreground: #fdfdfc;
+    --secondary: rgb(33 32 28 / 0.055);
+    --secondary-foreground: #21201c;
+    --muted: rgb(33 32 28 / 0.055);
+    --muted-foreground: #63635e;
+    --accent: rgb(33 32 28 / 0.075);
+    --accent-foreground: #21201c;
+    --border: #e3e0d8;
+    --ring: rgb(33 32 28 / 0.4);
     --radius: 0.5rem;
 
     --bg: var(--background);
-    --bg-2: oklch(0.965 0 0);
+    --bg-2: #f7f5f0;
     --line: var(--border);
-    --line-soft: oklch(0 0 0 / 0.06);
+    --line-soft: rgb(33 32 28 / 0.06);
     --ink: var(--foreground);
-    --ink-soft: oklch(0.32 0 0);
-    --muted-2: oklch(0.5 0 0);
-    --card-2: oklch(0 0 0 / 0.04);
+    --ink-soft: #3d3c37;
+    --muted-2: #74726b;
+    --card-2: rgb(33 32 28 / 0.04);
 
-    --green: oklch(0.55 0.13 152);
-    --green-bg: oklch(0.55 0.13 152 / 0.12);
-    --blue: oklch(0.5 0.15 238);
-    --blue-bg: oklch(0.5 0.15 238 / 0.12);
-    --amber: oklch(0.58 0.13 80);
-    --amber-bg: oklch(0.58 0.13 80 / 0.12);
-    --cyan: oklch(0.53 0.11 210);
-    --cyan-bg: oklch(0.53 0.11 210 / 0.12);
-    --violet: oklch(0.5 0.16 302);
-    --violet-bg: oklch(0.5 0.16 302 / 0.12);
-    --rose: oklch(0.55 0.15 20);
-    --rose-bg: oklch(0.55 0.15 20 / 0.12);
-    --rose-border: oklch(0.55 0.15 20 / 0.24);
+    /* Tag tones use the ollin.sh accent and product colours. The toku and hara
+       text values are darker than ollin.sh's so tag text meets WCAG AA on its
+       tint. */
+    --green: #5c6a2e;
+    --green-bg: rgb(107 122 58 / 0.12);
+    --blue: #2457c5;
+    --blue-bg: rgb(36 87 197 / 0.1);
+    --amber: #b23d1c;
+    --amber-bg: rgb(216 81 46 / 0.1);
+    --cyan: #9b2f9e;
+    --cyan-bg: rgb(155 47 158 / 0.08);
+    --violet: #9b2f9e;
+    --violet-bg: rgb(155 47 158 / 0.08);
+    --rose: #b23d1c;
+    --rose-bg: rgb(216 81 46 / 0.1);
+    --rose-border: rgb(216 81 46 / 0.24);
 
-    --border-strong: oklch(0 0 0 / 0.2);
+    --border-strong: #cfcbc1;
     --brand: var(--primary);
     --brand-foreground: var(--primary-foreground);
     --accent-green: var(--green);
@@ -126,96 +131,34 @@
     --accent-purple: var(--violet);
     --accent-amber: var(--amber);
 
-    --ring-alpha: oklch(0 0 0 / 0.12);
-    --ring-alpha-hover: oklch(0 0 0 / 0.24);
-    --surface-tint: oklch(0 0 0 / 0.04);
-    --surface-tint-hover: oklch(0 0 0 / 0.07);
-    --surface-deep: oklch(0.98 0 0);
-    --section-veil: oklch(1 0 0 / 0.92);
-    --dot-grid: oklch(0 0 0 / 0.07);
-    --shadow-strong: 0 18px 48px oklch(0 0 0 / 0.14);
+    --ring-alpha: rgb(33 32 28 / 0.12);
+    --ring-alpha-hover: rgb(33 32 28 / 0.24);
+    --surface-tint: rgb(33 32 28 / 0.04);
+    --surface-tint-hover: rgb(33 32 28 / 0.07);
+    --surface-deep: #ffffff;
+    --section-veil: rgb(253 253 252 / 0.92);
+    --dot-grid: rgb(33 32 28 / 0.07);
+    --shadow-strong: 0 18px 48px rgb(33 32 28 / 0.14);
 
     --btn-primary-bg: var(--foreground);
     --btn-primary-fg: var(--background);
-    --btn-primary-bg-hover: oklch(0 0 0);
-    --btn-ghost-bg: oklch(0 0 0 / 0.045);
-    --btn-ghost-bg-hover: oklch(0 0 0 / 0.08);
-    --btn-ghost-ring-hover: oklch(0 0 0 / 0.24);
+    --btn-primary-bg-hover: #000000;
+    --btn-ghost-bg: rgb(33 32 28 / 0.045);
+    --btn-ghost-bg-hover: rgb(33 32 28 / 0.08);
+    --btn-ghost-ring-hover: rgb(33 32 28 / 0.24);
 
-    --cmd-surface: oklch(0.99 0 0);
-    --cmd-border: oklch(0 0 0 / 0.12);
-    --cmd-chip-bg: oklch(0 0 0 / 0.03);
-    --cmd-chip-bg-hover: oklch(0 0 0 / 0.06);
-    --cmd-chip-bg-active: oklch(0 0 0 / 0.1);
-    --cmd-chip-border: oklch(0 0 0 / 0.08);
-    --cmd-chip-border-active: oklch(0 0 0 / 0.16);
+    --cmd-surface: #ffffff;
+    --cmd-border: #e3e0d8;
+    --cmd-chip-bg: rgb(33 32 28 / 0.03);
+    --cmd-chip-bg-hover: rgb(33 32 28 / 0.06);
+    --cmd-chip-bg-active: rgb(33 32 28 / 0.1);
+    --cmd-chip-border: rgb(33 32 28 / 0.08);
+    --cmd-chip-border-active: rgb(33 32 28 / 0.16);
 
-    color-scheme: light;
-}
+    --skeleton: rgb(33 32 28 / 0.08);
+    --logo-mark-bg: #f2f0ea;
 
-:root[data-theme="dark"] {
-    --background: oklch(0.085 0 0);
-    --foreground: oklch(0.99 0 0);
-    --card: oklch(0.16 0 0);
-    --card-foreground: oklch(0.99 0 0);
-    --popover: oklch(0.13 0 0);
-    --popover-foreground: oklch(0.99 0 0);
-    --primary: oklch(0.99 0 0);
-    --primary-foreground: oklch(0.085 0 0);
-    --secondary: oklch(1 0 0 / 0.075);
-    --secondary-foreground: oklch(0.99 0 0);
-    --muted: oklch(1 0 0 / 0.075);
-    --muted-foreground: oklch(0.72 0 0);
-    --accent: oklch(1 0 0 / 0.1);
-    --accent-foreground: oklch(0.99 0 0);
-    --border: oklch(1 0 0 / 0.12);
-    --ring: oklch(1 0 0 / 0.32);
-
-    --bg-2: oklch(0.12 0 0);
-    --line-soft: oklch(1 0 0 / 0.06);
-    --ink-soft: oklch(0.78 0 0);
-    --muted-2: oklch(0.62 0 0);
-    --card-2: oklch(1 0 0 / 0.055);
-
-    --green: oklch(0.76 0.13 152);
-    --green-bg: oklch(0.76 0.13 152 / 0.13);
-    --blue: oklch(0.72 0.16 238);
-    --blue-bg: oklch(0.72 0.16 238 / 0.13);
-    --amber: oklch(0.8 0.14 80);
-    --amber-bg: oklch(0.8 0.14 80 / 0.13);
-    --cyan: oklch(0.78 0.11 210);
-    --cyan-bg: oklch(0.78 0.11 210 / 0.13);
-    --violet: oklch(0.72 0.16 302);
-    --violet-bg: oklch(0.72 0.16 302 / 0.13);
-    --rose: oklch(0.78 0.13 20);
-    --rose-bg: oklch(0.66 0.16 20 / 0.14);
-    --rose-border: oklch(0.78 0.13 20 / 0.22);
-
-    --border-strong: oklch(1 0 0 / 0.18);
-
-    --ring-alpha: oklch(1 0 0 / 0.14);
-    --ring-alpha-hover: oklch(1 0 0 / 0.28);
-    --surface-tint: oklch(1 0 0 / 0.06);
-    --surface-tint-hover: oklch(1 0 0 / 0.1);
-    --surface-deep: #020202;
-    --section-veil: oklch(0.085 0 0 / 0.92);
-    --dot-grid: oklch(1 0 0 / 0.08);
-    --shadow-strong: 0 18px 48px oklch(0 0 0 / 0.36);
-
-    --btn-primary-bg-hover: oklch(1 0 0);
-    --btn-ghost-bg: oklch(1 0 0 / 0.055);
-    --btn-ghost-bg-hover: oklch(1 0 0 / 0.1);
-    --btn-ghost-ring-hover: oklch(1 0 0 / 0.28);
-
-    --cmd-surface: oklch(0.12 0 0);
-    --cmd-border: oklch(1 0 0 / 0.12);
-    --cmd-chip-bg: oklch(1 0 0 / 0.04);
-    --cmd-chip-bg-hover: oklch(1 0 0 / 0.08);
-    --cmd-chip-bg-active: oklch(1 0 0 / 0.12);
-    --cmd-chip-border: oklch(1 0 0 / 0.08);
-    --cmd-chip-border-active: oklch(1 0 0 / 0.18);
-
-    color-scheme: dark;
+    color-scheme: only light;
 }
 
 @layer base {
@@ -393,7 +336,7 @@
     height: 28px;
     border-radius: 9999px;
     overflow: hidden;
-    background: oklch(0.94 0 0);
+    background: var(--logo-mark-bg);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -642,25 +585,25 @@
 .pill.green {
     color: var(--green);
     background: var(--green-bg);
-    border-color: oklch(0.76 0.13 152 / 0.28);
+    border-color: color-mix(in srgb, var(--green) 28%, transparent);
 }
 
 .pill.blue {
     color: var(--blue);
     background: var(--blue-bg);
-    border-color: oklch(0.72 0.16 238 / 0.28);
+    border-color: color-mix(in srgb, var(--blue) 28%, transparent);
 }
 
 .pill.purple {
     color: var(--violet);
     background: var(--violet-bg);
-    border-color: oklch(0.72 0.16 302 / 0.28);
+    border-color: color-mix(in srgb, var(--violet) 28%, transparent);
 }
 
 .pill.amber {
     color: var(--amber);
     background: var(--amber-bg);
-    border-color: oklch(0.8 0.14 80 / 0.28);
+    border-color: color-mix(in srgb, var(--amber) 28%, transparent);
 }
 
 .pill .dot {
@@ -699,10 +642,10 @@ main.outer > section.hero-cta {
     opacity: 1;
     background: conic-gradient(
         from var(--cta-glow-angle, 262deg),
-        #fda4af,
-        #f43f5e,
-        #be123c,
-        #f43f5e
+        #d68fd8,
+        #9b2f9e,
+        #7d2380,
+        #9b2f9e
     );
     animation: cta-glow-spin 10s linear infinite;
 }
@@ -1244,8 +1187,8 @@ button.guide-card:focus-visible {
 }
 
 .rec.hi-bg {
-    background: linear-gradient(180deg, oklch(0.8 0.14 80 / 0.12), var(--card-2));
-    border-color: oklch(0.8 0.14 80 / 0.26);
+    background: linear-gradient(180deg, var(--amber-bg), var(--card-2));
+    border-color: color-mix(in srgb, var(--amber) 26%, transparent);
 }
 
 .rec-quote {
@@ -1498,13 +1441,9 @@ button.guide-card:focus-visible {
 
 .explore-card__icon--loading {
     border-color: transparent;
-    background: hsl(0 0% 100% / 0.08);
+    background: var(--skeleton);
     color: transparent;
     animation: sk-pulse 2s ease-in-out infinite;
-}
-
-:root[data-theme="light"] .explore-card__icon--loading {
-    background: hsl(0 0% 0% / 0.08);
 }
 
 .explore-card__initials {
@@ -1872,7 +1811,7 @@ button.explore-card:focus-visible {
 }
 
 .status .status-icon {
-    color: hsl(0 72% 56%);
+    color: var(--rose);
 }
 
 .footer-socials {
@@ -1890,55 +1829,7 @@ button.explore-card:focus-visible {
     color: var(--foreground);
 }
 
-/* ---------- Theme toggle ---------- */
-
-.theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    border-radius: 9999px;
-    box-shadow: 0 0 0 1px var(--ring-alpha);
-}
-
-.theme-toggle__option {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 9999px;
-    color: var(--muted-2);
-    cursor: pointer;
-    transition:
-        color 120ms ease,
-        background 120ms ease,
-        box-shadow 120ms ease;
-}
-
-.theme-toggle__option input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-.theme-toggle__option:hover {
-    color: var(--foreground);
-}
-
-.theme-toggle__option.is-active {
-    color: var(--foreground);
-    background: var(--background);
-    box-shadow: 0 0 0 1px var(--border-strong);
-}
+/* ---------- Screen reader only ---------- */
 
 .sr-only {
     position: absolute;
