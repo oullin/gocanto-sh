@@ -6,7 +6,7 @@ export const goProjects = [
         language: "Go",
         title: "users-grpc-service",
         excerpt:
-            "A reference gRPC service in Go implementing both server and client roles, built to show contract design between distributed services. Identity and session operations sit behind a typed protobuf interface, so the service is easy to consume, mock, or swap behind an API gateway. Structured logging and defined error codes throughout keep distributed traces readable. A useful starting point for any Go service that needs to join a gRPC mesh.",
+            "A reference gRPC service in Go implementing both server and client roles, built to show contract design between distributed services. Identity and session operations sit behind a typed protobuf interface, so the service is easy to consume, mock, or swap behind an API gateway. Structured logging and defined error codes throughout keep distributed traces readable. It is a starting point for any Go service that needs to join a gRPC mesh.",
         url: "https://github.com/gocanto/users-grpc-service",
         is_open_source: true,
         icon: "Users",
@@ -66,7 +66,7 @@ export const goProjects = [
         language: "Go",
         title: "csv-files-reader",
         excerpt:
-            "A small Go utility for reading CSV files with minimal ceremony, useful when the job is controlled ingestion rather than building a full data-processing framework.",
+            "A small Go utility for reading CSV files with little setup, useful when the job is controlled ingestion rather than building a full data-processing framework.",
         url: "https://github.com/gocanto/csv-files-reader",
         is_open_source: true,
         icon: "Sheet",
@@ -90,7 +90,7 @@ export const goProjects = [
         language: "Go",
         title: "fmtkit",
         excerpt:
-            "A rule-driven formatting pipeline for Go and TypeScript/Vue that goes beyond gofmt, enforcing structure around control flow, declaration ordering, and spacing before handing code to gofmt and goimports, with an embedded oxfmt/oxlint toolchain for the TS side. It makes human-written, generated, and agent-written code land on the same house style in a single pass. Ships as one self-contained binary (Homebrew or GitHub Releases) and a reusable Go engine, with config-driven file discovery, exclusion rules, and agent-friendly output formats for CI and automation.",
+            "A rule-driven formatting pipeline for Go and TypeScript/Vue that goes beyond gofmt. It enforces structure around control flow, declaration ordering, and spacing before handing code to gofmt and goimports, and it embeds an oxfmt/oxlint toolchain for TypeScript. One pass puts human-written, generated, and agent-written code in the same house style. It ships as one self-contained binary (Homebrew or GitHub Releases) and a reusable Go engine, with config-driven file discovery, exclusion rules, and agent-friendly output formats for CI and automation.",
         url: "https://github.com/oullin/fmtkit",
         is_open_source: true,
         icon: "Wand2",

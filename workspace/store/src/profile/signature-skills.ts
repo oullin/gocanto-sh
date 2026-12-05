@@ -6,10 +6,10 @@ export const signatureSkills = [
         percentage: 92,
         item: "Leadership",
         description:
-            "Engineering leadership across banking, fintech and SaaS: squads, SLOs, hiring bar, on-call, growth plans. Hands-on enough to land technical decisions, structured enough to scale teams.",
+            "Engineering leadership across banking, fintech and SaaS: squads, SLOs, hiring bar, on-call, growth plans. I stay hands-on enough to make technical decisions and structured enough to scale teams.",
         signature: true,
         long_description:
-            "I lead engineering teams the way I write services: with clear contracts, predictable cadence, and observability built in. Scaled groups from 10 to 20+ at Aspire and ran a 12-person APAC team at BeMyGuest, building open communication across DevOps, Infra, Data, FE/BE and Support. I set SLOs, runbooks and post-mortems with clear owners; partner with CEOs and C-level on expansion plans; and stay hands-on enough that architecture decisions hold up under code review.",
+            "I lead engineering teams the way I write services: with clear contracts, predictable cadence, and observability built in. I scaled groups from 10 to 20+ at Aspire and ran a 12-person APAC team at BeMyGuest, with open communication across DevOps, Infra, Data, Frontend, Backend and Support. I set SLOs, runbooks and post-mortems with clear owners. I partner with CEOs and the C-level on expansion plans, and I stay hands-on enough that architecture decisions hold up under code review.",
         related_tech: [
             "OKRs",
             "RFCs",
@@ -27,11 +27,11 @@ export const signatureSkills = [
                 url: "https://www.linkedin.com/in/gocanto",
             },
             {
-                title: "Led 12-person APAC team at BeMyGuest through full SDLC with platform-agnostic design system",
+                title: "Led a 12-person APAC team at BeMyGuest through the full development lifecycle with a platform-agnostic design system",
                 url: "https://www.linkedin.com/in/gocanto",
             },
             {
-                title: "Partnered with CEO and C-level at Aspire on expansion plans and engineering scaling",
+                title: "Partnered with the CEO and C-level at Aspire on expansion plans and engineering scaling",
                 url: "https://www.linkedin.com/in/gocanto",
             },
         ],
@@ -41,10 +41,10 @@ export const signatureSkills = [
         percentage: 95,
         item: "Go (Programming Language)",
         description:
-            "Hands-on Go for production backends: reverse proxies, high-throughput pipelines, agent platforms, idempotent payment cores. The default for new work.",
+            "Hands-on Go for production backends: reverse proxies, high-throughput pipelines, agent platforms, idempotent payment cores. It is my default for new work.",
         signature: true,
         long_description:
-            "Go is my default for new backend work. I lean on it for reverse proxies that wrap legacy banking cores, high-throughput streaming pipelines, agent orchestration platforms, and idempotent payment modules. The toolchain (testing, profiling, race detector, build determinism) lets me ship regulated systems with confidence, and the runtime keeps tail latencies predictable under load.",
+            "Go is my default for new backend work. I use it for reverse proxies that wrap legacy banking cores, high-throughput streaming pipelines, agent orchestration platforms, and idempotent payment modules. The toolchain gives me testing, profiling, a race detector and deterministic builds for regulated systems, and the runtime keeps tail latencies predictable under load.",
         related_tech: [
             "net/http",
             "context",
@@ -76,10 +76,10 @@ export const signatureSkills = [
         percentage: 95,
         item: "System Design",
         description:
-            "Architecting regulated backends end-to-end: contracts, boundaries, data flow, failure modes. Designed for audit and operated under load.",
+            "Designing regulated backends end-to-end: contracts, boundaries, data flow, failure modes. Each one is designed for audit and operated under load.",
         signature: true,
         long_description:
-            "Software architecture treated as a working contract, not a diagram. I design regulated backends end-to-end: bounded contexts, typed contracts at every boundary, explicit data flow, named failure modes, and SLOs that travel with the service. The result holds up under audit and under load: monolith-to-microservices at Aspire, multi-protocol ingress layers at Silverlake, platform-agnostic UI/SDK at Perx. Every decision shows its work in an RFC, then in code.",
+            "I treat software architecture as a working contract, not a diagram. I design regulated backends end-to-end: bounded contexts, typed contracts at every boundary, explicit data flow, named failure modes, and SLOs that ship with the service. These designs hold up under audit and under load, for example the monolith-to-microservices migration at Aspire, the multi-protocol ingress layers at Silverlake and the platform-agnostic UI and SDK at Perx. Every decision is written up in an RFC first, then in code.",
         related_tech: [
             "RFCs",
             "DDD",
@@ -102,7 +102,7 @@ export const signatureSkills = [
                 url: "https://www.linkedin.com/in/gocanto",
             },
             {
-                title: "Platform-agnostic UI shell + SDK with feature flags and design tokens for brandable deployments",
+                title: "Platform-agnostic UI shell and SDK with feature flags and design tokens for brandable deployments",
                 url: "https://www.linkedin.com/in/gocanto",
             },
         ],
@@ -112,10 +112,10 @@ export const signatureSkills = [
         percentage: 92,
         item: "E-commerce Architecture",
         description:
-            "Multi-tenant checkout, modular payment adapters, idempotent flows, OpenAPI-driven partner integrations. SaaS commerce designed to scale without breaking reconciliation.",
+            "Multi-tenant checkout, modular payment adapters, idempotent flows, OpenAPI-driven partner integrations. The SaaS commerce I build scales without breaking reconciliation.",
         signature: true,
         long_description:
-            "End-to-end commerce platforms designed for SaaS multi-tenancy. I’ve owned subscription billing with proration and upgrade/downgrade rules, modular payment adapters across 10+ gateways, eTicket lifecycle with audit trails, OpenAPI partner integrations with contract tests, and a multi-currency eWallet with clean ledgering and finance reports. Checkout is idempotent, capacity-aware and resilient to provider blips, without trading off UX.",
+            "I build end-to-end commerce platforms for SaaS multi-tenancy. I've owned subscription billing with proration and upgrade/downgrade rules, modular payment adapters across 10+ gateways, eTicket lifecycle with audit trails, OpenAPI partner integrations with contract tests, and a multi-currency eWallet with clean ledgering and finance reports. Checkout is idempotent and capacity-aware, and it keeps working through short provider outages without trading off UX.",
         related_tech: [
             "Vue.js",
             "TypeScript",
@@ -148,10 +148,10 @@ export const signatureSkills = [
         percentage: 92,
         item: "AI (Artificial Intelligence)",
         description:
-            "Hands-on agentic engineering: orchestrators, tool registries, prompt caching, structured output, knowledge bases. Shipping AI products in regulated contexts, not slideware.",
+            "Hands-on agentic engineering: orchestrators, tool registries, prompt caching, structured output, knowledge bases. I ship AI products in regulated contexts, not slideware.",
         signature: true,
         long_description:
-            "AI shipped as product, not as a demo. I architect agentic systems with typed tool registries (MCP), prompt caching, streaming structured output, JSON-mode validation and knowledge bases that respect data boundaries. Provider abstraction so models swap without product changes. Guidance for SMBs through pragmatic AI adoption, translating capabilities into clear, operational tools, with the same hardening I apply to regulated banking systems.",
+            "I ship AI as a product, not as a demo. I design agentic systems with typed tool registries (MCP), prompt caching, streaming structured output, JSON-mode validation and knowledge bases that respect data boundaries. A provider abstraction lets models swap without product changes. I also guide SMBs through pragmatic AI adoption and turn model capabilities into operational tools, with the same hardening I apply to regulated banking systems.",
         related_tech: [
             "MCP",
             "Anthropic SDK",
@@ -183,10 +183,10 @@ export const signatureSkills = [
         percentage: 90,
         item: "AS/400 Modernisation",
         description:
-            "Wrapping legacy banking cores (AS/400, VCOS, COBOL/RPG) with Go reverse proxies: auth, caching, rate limiting, circuit breakers, audit log on every call. Modernise the surface, leave the core.",
+            "Wrapping legacy banking cores (AS/400, VCOS, COBOL/RPG) with Go reverse proxies: auth, caching, rate limiting, circuit breakers, audit log on every call. The proxy gets a modern interface and the core stays untouched.",
         signature: true,
         long_description:
-            "Modernising legacy banking cores without touching them. I wrap AS/400, VCOS, and COBOL/RPG systems with Go reverse proxies that own authentication, caching, rate limiting, circuit breakers, and an audit log on every call. The core stays where it is; the surface gets a modern contract, observability, and graceful degradation. Migration risk drops because we never rip-and-replace.",
+            "I modernise legacy banking cores without touching them. I wrap AS/400, VCOS, and COBOL/RPG systems with Go reverse proxies that own authentication, caching, rate limiting, circuit breakers, and an audit log on every call. The core stays where it is. The proxy in front of it gets a modern contract, observability, and graceful degradation. Migration risk drops because we never rip out and replace the core.",
         related_tech: [
             "Go",
             "COBOL/RPG",
@@ -218,10 +218,10 @@ export const signatureSkills = [
         percentage: 92,
         item: "Agentic Orchestration",
         description:
-            "Internal agent platforms with orchestrators, tool registries, audit logs, and reproducible runs. Fail-closed validators, signed event chains, no silent failures.",
+            "I build internal agent platforms with orchestrators, tool registries, audit logs, and reproducible runs. Validators fail closed, event chains are signed, and no failure is silent.",
         signature: true,
         long_description:
-            "Internal agent platforms designed for regulated environments. Orchestrators schedule tool calls against a typed registry, every step writes to a tamper-evident audit log, and runs are reproducible from the original event stream. Validators fail closed by default, event chains are cryptographically signed, and silent failures are treated as bugs, not as resilience.",
+            "I design internal agent platforms for regulated environments. Orchestrators schedule tool calls against a typed registry, every step writes to a tamper-evident audit log, and runs are reproducible from the original event stream. Validators fail closed by default, event chains are cryptographically signed, and I treat silent failures as bugs, not as resilience.",
         related_tech: [
             "MCP",
             "Go",
@@ -252,10 +252,10 @@ export const signatureSkills = [
         percentage: 95,
         item: "Payment Integration",
         description:
-            "Production-grade Go modules with idempotency keys, webhook signature verification against provider test vectors, retry-with-backoff that respects Retry-After, and structured error taxonomies.",
+            "Production Go modules with idempotency keys, webhook signature verification against provider test vectors, retry-with-backoff that respects Retry-After, and structured error taxonomies.",
         signature: true,
         long_description:
-            "Payment integrations that hold up in production. Every mutating call carries an idempotency key. Webhooks are verified against the provider's own test vectors, not hand-rolled approximations. Retries respect Retry-After and back off with jitter. Errors are typed taxonomies that downstream code can pattern-match on, not opaque strings. The result is checkout flows that don't fall over when a provider blips.",
+            "I build payment integrations that hold up in production. Every mutating call carries an idempotency key. Webhooks are verified against the provider's own test vectors, not hand-rolled approximations. Retries respect Retry-After and back off with jitter. Errors are typed taxonomies that downstream code can pattern-match on, not opaque strings. As a result, checkout keeps working when a provider has a short outage.",
         related_tech: [
             "Stripe",
             "Adyen",
@@ -287,10 +287,10 @@ export const signatureSkills = [
         percentage: 92,
         item: "Kafka Event Pipelines",
         description:
-            "Kafka producer/consumer pairs with exactly-once consumer semantics, DLQ with replay tooling, transactional outbox patterns, and Helm + Grafana shipped together.",
+            "Kafka producer/consumer pairs with exactly-once consumer semantics, dead-letter queues with replay tooling, transactional outbox patterns, and Helm charts and Grafana dashboards shipped together.",
         signature: true,
         long_description:
-            "Kafka pipelines built for at-least-once worlds. Producer/consumer pairs are designed for exactly-once consumer semantics on top of the transactional outbox pattern. Dead-letter queues come with first-class replay tooling so incidents are recoverable, not just observable. Deploys ship as Helm charts with Grafana dashboards and SLO alerts: the pipeline is operable from day one.",
+            "I build Kafka pipelines for at-least-once delivery. Producer/consumer pairs are designed for exactly-once consumer semantics on top of the transactional outbox pattern. Dead-letter queues come with replay tooling, so incidents can be recovered from as well as observed. Deploys ship as Helm charts with Grafana dashboards and SLO alerts, so the pipeline can be operated from the first deploy.",
         related_tech: [
             "Apache Kafka",
             "Go",
@@ -304,15 +304,15 @@ export const signatureSkills = [
         years: 6,
         example_projects: [
             {
-                title: "Transactional outbox + Kafka consumer with exactly-once semantics",
+                title: "Transactional outbox and Kafka consumer with exactly-once semantics",
                 url: "https://www.linkedin.com/in/gocanto",
             },
             {
-                title: "DLQ with replay UI for incident recovery",
+                title: "Dead-letter queue with replay UI for incident recovery",
                 url: "https://www.linkedin.com/in/gocanto",
             },
             {
-                title: "Helm chart + Grafana dashboards shipped with the producer/consumer pair",
+                title: "Helm chart and Grafana dashboards shipped with the producer/consumer pair",
                 url: "https://www.linkedin.com/in/gocanto",
             },
         ],

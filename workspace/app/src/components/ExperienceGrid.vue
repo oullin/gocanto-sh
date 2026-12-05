@@ -28,11 +28,11 @@ function openExperience(e: ExperienceRecord) {
         <div class="sect-head">
             <div>
                 <span class="kicker">Proof · Where I've done it</span>
-                <h2>Featured Work</h2>
+                <h2>Featured work</h2>
             </div>
             <div class="sub">
-                Six roles, twenty years. From freelance web work in the US to leading the team
-                behind a regional core banking platform.
+                Six roles over twenty years. They run from freelance web work in the US to leading
+                the team behind a regional core banking platform.
             </div>
         </div>
 

@@ -18,7 +18,7 @@ export const phpProjects = [
         language: "PHP",
         title: "laravel-simple-pdf",
         excerpt:
-            "A minimal PDF generation package for Laravel that wraps DOMPDF behind a fluent interface. Documents are composed from Blade templates, so they inherit the Laravel view layer, partials, components, and conditionals, with no PDF-specific templating language to learn. The goal was to make a multi-page, branded document as unremarkable to generate as an HTML response. Used in production for contract generation and invoicing across several client projects.",
+            "A minimal PDF generation package for Laravel that wraps DOMPDF behind a fluent interface. Documents are composed from Blade templates, so they inherit the Laravel view layer, partials, components, and conditionals, with no PDF-specific templating language to learn. The goal was to make a multi-page, branded document as unremarkable to generate as an HTML response. It is used in production for contract generation and invoicing across several client projects.",
         url: "https://github.com/gocanto/laravel-simple-pdf",
         is_open_source: true,
         icon: "FileText",
@@ -30,7 +30,7 @@ export const phpProjects = [
         language: "PHP",
         title: "http-client",
         excerpt:
-            "A resilient PHP HTTP client for inter-service communication where downstream unreliability is a given. Wraps Guzzle behind a consistent interface that adds retry logic with backoff, structured request and response logging, and dynamic header injection for auth token propagation. It came out of recurring client work where teams kept duplicating the same retry-and-log boilerplate at every service boundary. This library makes the right behaviour the default.",
+            "A resilient PHP HTTP client for inter-service communication where downstream unreliability is a given. It wraps Guzzle behind a consistent interface that adds retry logic with backoff, structured request and response logging, and dynamic header injection for auth token propagation. It came out of recurring client work where teams kept duplicating the same retry-and-log boilerplate at every service boundary. This library makes the right behaviour the default.",
         url: "https://github.com/gocanto/http-client",
         is_open_source: true,
         icon: "Network",
@@ -54,7 +54,7 @@ export const phpProjects = [
         language: "PHP",
         title: "Laravel Framework: Contributions",
         excerpt:
-            "Merged pull requests to the Laravel core across the HTTP, routing, and validation layers, focused on edge-case correctness over headline features. The changes fixed behavioural inconsistencies in request input handling, made the router's API surface more consistent, and tightened documentation where specified and actual behaviour had drifted apart. A codebase used by millions of developers demands a different standard of care than internal work, since every change is load-bearing for someone else's production system.",
+            "Merged pull requests to the Laravel core across the HTTP, routing, and validation layers, focused on edge-case correctness over headline features. The changes fixed behavioural inconsistencies in request input handling, made the router's API more consistent, and tightened documentation where specified and actual behaviour had drifted apart. A codebase used by millions of developers demands a different standard of care than internal work, since every change ends up in someone else's production system.",
         url: "https://github.com/laravel/framework/pulls?q=is%3Apr+is%3Aclosed+author%3Agocanto",
         is_open_source: true,
         icon: "GitPullRequest",

@@ -1,7 +1,7 @@
 ---
 title: "Gustavo Ocanto: Writing"
 titleTemplate: false
-description: "First-hand engineering field notes by Gustavo Ocanto on regulated systems, payments, banking modernisation, reliable delivery, and production AI."
+description: "Gustavo Ocanto writes first-hand engineering field notes on regulated systems, payments, banking modernisation, reliable delivery and production AI."
 ---
 
 <!--

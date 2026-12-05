@@ -53,7 +53,7 @@ export const queryTuningPayload: WorkflowPayload = {
             label: "Input",
             labelIcon: PenLine,
             icon: DatabaseZap,
-            title: "Slow Query Signal",
+            title: "Slow query signal",
             description: "Postgres or MySQL performance data exposes high-impact query paths.",
             details: [
                 { text: "pg_stat_statements or performance schema" },
@@ -68,9 +68,9 @@ export const queryTuningPayload: WorkflowPayload = {
             label: "Diagnose",
             labelIcon: Wand2,
             icon: Gauge,
-            title: "Explain + Fix",
+            title: "Explain and fix",
             description:
-                "horu.sh codifies the Aspire-style latency work Gustavo did manually into conservative PR-based suggestions.",
+                "horu.sh automates the latency work Gustavo did by hand at Aspire and proposes conservative fixes as pull requests.",
             details: [
                 { text: "EXPLAIN before and after" },
                 { text: "Index or migration draft" },
@@ -86,9 +86,9 @@ export const queryTuningPayload: WorkflowPayload = {
             label: "Review",
             labelIcon: Clipboard,
             icon: Clipboard,
-            title: "Engineer Approval",
+            title: "Engineer approval",
             description:
-                "No write access to production data. The output is a reviewable change, not an auto-applied mutation.",
+                "The agent has no write access to production data. It proposes a change for an engineer to review and never applies it itself.",
             details: [{ text: "Read-only database credentials" }, { text: "GitHub/GitLab PR" }],
             time: "Human gate",
             action: "Review PR",
@@ -100,7 +100,7 @@ export const queryTuningPayload: WorkflowPayload = {
             label: "Output",
             labelIcon: FileText,
             icon: PackageCheck,
-            title: "Measured Improvement",
+            title: "Measured improvement",
             description:
                 "The PR carries query evidence, migration code, rollback notes, and audit log context.",
             details: [{ text: "Before/after plan evidence" }, { text: "Migration + rollback" }],

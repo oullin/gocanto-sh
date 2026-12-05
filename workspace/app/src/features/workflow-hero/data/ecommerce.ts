@@ -34,9 +34,9 @@ export const ecommercePayload: WorkflowPayload = {
             label: "Input",
             labelIcon: PenLine,
             icon: ShoppingCart,
-            title: "Checkout Surface",
+            title: "Checkout system",
             description:
-                "Multi-tenant marketplace, SaaS checkout, wallet, booking, or partner API surface.",
+                "The input is a multi-tenant marketplace, SaaS checkout, wallet, booking system or partner API.",
             details: [
                 { text: "Provider mix + currency rules" },
                 { text: "Inventory and capacity constraints" },
@@ -50,9 +50,9 @@ export const ecommercePayload: WorkflowPayload = {
             label: "Architecture",
             labelIcon: Wand2,
             icon: ShieldCheck,
-            title: "Resilient Commerce",
+            title: "Resilient commerce",
             description:
-                "Patterns from BeMyGuest: idempotent checkout, modular payment adapters, contract-tested integrations, and audit trails.",
+                "It uses patterns from BeMyGuest: idempotent checkout, modular payment adapters, contract-tested integrations and audit trails.",
             details: [
                 { text: "Adyen, Stripe, PayPal, WeChat, PayDollar" },
                 { text: "OpenAPI partner sync" },
@@ -70,7 +70,7 @@ export const ecommercePayload: WorkflowPayload = {
             label: "Output",
             labelIcon: FileText,
             icon: PackageCheck,
-            title: "Revenue-Safe Delivery",
+            title: "Revenue-safe delivery",
             description:
                 "The result is a checkout or integration layer that protects customer trust and finance operations.",
             details: [

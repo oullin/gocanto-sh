@@ -87,8 +87,8 @@ function iconKeyForActiveSkill(skill: ProfileSkillRecord): string | null {
         <div class="explore-head">
             <h2>Signature skills</h2>
             <p>
-                Hands-on craft I lean on across every engagement: agentic platforms, payment cores,
-                streaming pipelines, banking legacy.
+                These are the hands-on skills I use in every engagement: agentic platforms, payment
+                cores, streaming pipelines and legacy banking systems.
             </p>
         </div>
 
@@ -127,8 +127,8 @@ function iconKeyForActiveSkill(skill: ProfileSkillRecord): string | null {
         <div class="explore-subhead">
             <h3>More skills</h3>
             <p>
-                Languages, frameworks, and practices I draw on day-to-day. Click any card for the
-                full detail.
+                These are the languages, frameworks and practices I use day to day. Click any card
+                for the full detail.
             </p>
         </div>
 

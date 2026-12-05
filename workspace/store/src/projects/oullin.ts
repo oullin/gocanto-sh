@@ -6,7 +6,7 @@ export const oullinProjects = [
         language: "Go / Docker",
         title: "Oullin: REST API",
         excerpt:
-            "A Go API powering content delivery and dynamic data for the Oullin platform. Request routing, strict input validation, and a fixture-driven data layer that swaps persistence backends without touching application logic. Built for predictable latency under load, and it ships as a single Docker image that runs with no external config.",
+            "A Go API that serves content and dynamic data for the Oullin platform. It handles request routing and strict input validation, and its fixture-driven data layer swaps persistence backends without touching application logic. It is built for predictable latency under load and ships as a single Docker image that runs with no external config.",
         url: "https://github.com/oullin/api",
         is_open_source: true,
         icon: "Server",
@@ -18,7 +18,7 @@ export const oullinProjects = [
         language: "Vue / TypeScript",
         title: "Oullin: Web Client",
         excerpt:
-            "The Vue 3 + TypeScript single-page application behind the Oullin platform. Built with Vite, Tailwind CSS v4, and a composable API store that puts all remote data access behind one type-safe surface. Routing, SEO metadata, and structured JSON-LD are declarative, so each page stays focused on content. shadcn-vue supplies the base component primitives, extended with a custom design token system that handles light and dark mode without media queries in component code.",
+            "The Vue 3 and TypeScript single-page application behind the Oullin platform. It is built with Vite, Tailwind CSS v4, and a composable API store that puts all remote data access behind one type-safe interface. Routing, SEO metadata, and structured JSON-LD are declarative, so each page stays focused on content. shadcn-vue supplies the base components, extended with a custom design token system that handles light and dark mode without media queries in component code.",
         url: "https://github.com/oullin/web",
         is_open_source: true,
         icon: "Globe",
@@ -30,7 +30,7 @@ export const oullinProjects = [
         language: "Go / Docker",
         title: "Oullin: Infrastructure",
         excerpt:
-            "Docker-based deployment pipeline for the full Oullin stack: API, web client, and any future services. It holds one line: if it works locally it works in production, with no special-casing at any layer. A Makefile wraps common operations, so managing a multi-service deployment comes down to a handful of commands. Pinned base images and explicit dependency resolution keep the builds reproducible.",
+            "A Docker-based deployment pipeline for the full Oullin stack: API, web client, and any future services. Its rule is that if it works locally, it works in production, with no special-casing at any layer. A Makefile wraps common operations, so managing a multi-service deployment comes down to a handful of commands. Pinned base images and explicit dependency resolution keep the builds reproducible.",
         url: "https://github.com/oullin/infra",
         is_open_source: true,
         icon: "Box",

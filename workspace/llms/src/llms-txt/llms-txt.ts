@@ -16,7 +16,7 @@ export class LlmsTxt {
 
         return `# ${name}
 
-> ${profession} — full profile, projects, experience, talks, recommendations, and links. Static markdown bundles for LLM agents and direct human consumption.
+> ${profession}. The full profile, projects, experience, talks, recommendations and links are published as static Markdown files for LLM agents and human readers.
 
 ## Profile
 
