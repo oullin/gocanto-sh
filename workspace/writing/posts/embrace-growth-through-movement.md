@@ -15,8 +15,8 @@ those choices guarantees growth. They create the conditions in which I have to p
 again.
 
 The difficult part is distinguishing discomfort from damage. New work is often tiring
-because I am learning. An environment that consistently removes agency, ignores
-contributions, or makes good work impossible is tiring for a different reason. Persistence
+because I am learning. An environment that keeps removing agency, ignoring
+contributions, or making good work impossible is tiring for a different reason. Persistence
 helps with the first. Leaving may be the responsible answer to the second.
 
 I try to ask two questions:
@@ -28,5 +28,5 @@ The answers change over time. A decision that was right two years ago can become
 no longer serves the same purpose.
 
 Movement is not a demand to chase novelty. It is a willingness to notice when the current
-position has stopped teaching me, then take a deliberate step rather than waiting for the
-decision to be made on my behalf.
+position has stopped teaching me, then take a deliberate step rather than waiting for someone
+else to make the decision for me.

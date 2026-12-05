@@ -36,7 +36,7 @@ type PaymentOperation = {
 };
 ```
 
-The idempotency record must bind the key to the normalized request. If the same key arrives with a
+The idempotency record must bind the key to the normalised request. If the same key arrives with a
 different amount or order, reject it. Returning the old result for a new payload hides a client bug
 and can move the wrong amount.
 
@@ -54,12 +54,12 @@ charge. Marking it successful invents evidence you do not have.
 
 Use an explicit `unknown` state. Recovery then queries the provider by your idempotency key or
 merchant reference, waits for a signed webhook, or sends the operation to reconciliation. The user
-experience can say "processing" while the system determines the truth.
+interface can show "processing" while the system finds out what happened.
 
 Only retry errors classified as safe. A connection refusal before bytes were sent is different from
-a timeout after the request body left the process; the first is safe to retry, the second is
-`unknown`. Provider adapters should return typed errors that preserve that distinction, because by
-the time the error reaches the orchestration layer, the information is otherwise gone.
+a timeout after the request body left the process. The first is safe to retry. The second is
+`unknown`. Provider adapters should return typed errors that preserve that distinction, because once
+the error reaches the orchestration layer, that information is gone.
 
 ## Webhooks confirm; they do not get a free pass
 
@@ -70,15 +70,16 @@ properties before changing payment state:
 2. the signed timestamp is inside a narrow freshness window;
 3. the event ID has not already been processed.
 
-I have written about [why all three checks are needed and what each one prevents](/signed-webhooks)
-separately; any two of them still leave a gap.
+I have written separately about
+[why all three checks are needed and what each one prevents](/signed-webhooks). Any two of them
+still leave a gap.
 
 Store the event receipt and state change in one database transaction. If the process crashes after
 the state update but before recording the event ID, the redelivery can apply the effect twice.
 
 Out-of-order events also happen. A delayed `authorised` event must not move a payment backwards from
-`captured`. Define allowed transitions in one place and retain ignored events for audit rather than
-silently discarding them.
+`captured`. Define allowed transitions in one place, and keep ignored events for audit instead of
+discarding them.
 
 ## The ledger is not the provider status table
 
@@ -107,12 +108,12 @@ stacking on top of the original load.
 The fix was a prioritisation queue in front of the payment flow, which improved throughput and
 reduced contention during peaks. It only worked because the operations underneath it were
 idempotent. Queueing, prioritisation, back-pressure, and SLA-driven retries all reorder, delay, or
-repeat work, and that is only safe when a repeated or delayed operation cannot duplicate its
-financial effect.
+repeat work. That is only safe when a repeated or delayed operation cannot duplicate its financial
+effect.
 
 ## Reconciliation closes the gaps
 
-Real payment correctness cannot depend only on real-time messages. Providers, queues, and your own
+Payment correctness cannot depend only on real-time messages. Providers, queues, and your own
 deployments will eventually miss something.
 
 Run reconciliation against provider settlement or transaction reports. Match by provider reference,
@@ -130,7 +131,7 @@ stronger evidence than a green API test suite.
 ## Make recovery an ordinary path
 
 Idempotent payment architecture is successful when retries and replays are boring. A support
-operator can find one operation, see every attempt and webhook, understand its current truth, and
+operator can find one operation, see every attempt and webhook, understand its current state, and
 run a safe recovery without editing a database row by hand.
 
 That outcome comes from designing identity, ambiguity, state, and reconciliation together. The

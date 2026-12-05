@@ -20,8 +20,8 @@ Link: </assets/app.css>; rel=preload; as=style
 Link: </assets/app.js>; rel=modulepreload; as=script
 ```
 
-The browser may begin those fetches before the final `200 OK`. The final response still owns
-the page and its normal `Link` metadata; the 103 is only an early signal.
+The browser may begin those fetches before the final `200 OK`. The final response still carries
+the page and its normal `Link` metadata. The 103 is only an early signal.
 
 ## Generate hints from the build
 
@@ -48,7 +48,7 @@ An Early Hints feature can appear correct in configuration and still do nothing:
 - too many hints can compete with HTML, fonts, or the actual largest element.
 
 Verification therefore has two parts. First, inspect the protocol path and confirm a 103
-actually reaches a client. Second, compare a representative cold load with and without the
+reaches a client. Second, compare a representative cold load with and without the
 hints.
 
 The original change established the generation and serving path. It did not establish a
@@ -57,9 +57,9 @@ network latency, cache state, and which assets the page needs.
 
 ## What remains useful
 
-The durable idea is not “turn on 103.” It is that deployment metadata derived from hashed
+The durable idea is not "turn on 103". It is that deployment metadata derived from hashed
 artifacts should be generated from those artifacts and validated as part of the build.
 
 Early Hints are one consumer of that rule. Precache manifests, integrity metadata, and
-Content Security Policy assets benefit from the same refusal to maintain changing filenames
-by hand.
+Content Security Policy assets benefit in the same way when nobody maintains changing
+filenames by hand.

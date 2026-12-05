@@ -26,11 +26,11 @@ A useful ordering starts with risk:
 2. Data loss or corruption.
 3. Outages and failures in a customer's main workflow.
 4. Defects affecting many users or a contractual service level.
-5. Localized problems with a safe workaround.
+5. Localised problems with a safe workaround.
 6. Cosmetic issues that do not block the task.
 
 These categories are not permanent. A visual defect on a payment confirmation may be
-cosmetic; the same defect on the amount or currency may lead a customer to approve the wrong
+cosmetic. The same defect on the amount or currency may lead a customer to approve the wrong
 transaction. Context determines severity.
 
 Frequency matters too, but it should not erase impact. A rare bug that can duplicate a
@@ -41,12 +41,12 @@ cost is high.
 ## A backlog is a decision record
 
 Leaving a defect open should be an explicit choice with an owner, evidence, and a review
-point. “Not now” is reasonable when the workaround is safe and the cost of changing the
-system is greater than the harm. “Nobody looked closely” is not prioritisation.
+point. "Not now" is reasonable when the workaround is safe and the cost of changing the
+system is greater than the harm. "Nobody looked closely" is not prioritisation.
 
 The same applies to a fix. A hurried patch can introduce a larger failure than the one it
-removes. Good triage includes the blast radius of the change, the confidence of the test
-coverage, and the cost of deploying or rolling it back.
+removes. Good triage weighs how much the change could break, how far the tests can be
+trusted, and the cost of deploying or rolling it back.
 
 Bug counts alone say little about product quality. A team with a long, well-triaged backlog
 may be in better control than one that closes issues quickly without measuring recurrence or

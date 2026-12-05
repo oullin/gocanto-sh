@@ -6,7 +6,7 @@ description: "A historical runbook for the Prometheus, Grafana, Postgres exporte
 tags: [observability, prometheus, grafana]
 ---
 
-In November 2025, [Oullin API PR #158](https://github.com/oullin/api/pull/158) added a small monitoring stack to the existing Docker deployment. This article records that setup. Commands and image versions should be checked against the current repository before operating a live host.
+In November 2025, [Oullin API PR #158](https://github.com/oullin/api/pull/158) added a small monitoring stack to the existing Docker deployment. This article records that setup. Check commands and image versions against the current repository before operating a live host.
 
 ## What was deployed
 
@@ -69,9 +69,9 @@ ssh \
     deployer@example-host
 ```
 
-That example assumes the host exposes those ports on loopback. Verify the Compose bindings first; a container-only port may require forwarding through a different endpoint.
+That example assumes the host exposes those ports on loopback. Verify the Compose bindings first. A container-only port may require forwarding through a different endpoint.
 
-The tunnel is not a substitute for Grafana authentication. It narrows network exposure and should be paired with a strong, separately managed administrator credential.
+The tunnel is not a substitute for Grafana authentication. It narrows network exposure, and it still needs a strong administrator credential that is managed separately.
 
 ## What the dashboards did not prove
 
@@ -82,6 +82,6 @@ A green target means Prometheus can scrape an endpoint. It does not prove that:
 - data survives a container replacement; or
 - an operator will notice a failure.
 
-The repository later gained diagnostics for missing Caddy series because some dashboard queries referred to metrics that were not available. That is a useful correction to the original celebratory account: shipped configuration still needs failure drills.
+The repository later gained diagnostics for missing Caddy series because some dashboard queries referred to metrics that were not available. That corrects the original celebratory account. Shipped configuration still needs failure drills.
 
-For a single-host system, this stack is a reasonable starting point. The next work is operational—alerts, retention, restore tests, and ownership—not another dashboard.
+For a single-host system, this stack is a reasonable starting point. The next work is operational, not another dashboard: alerts, retention, restore tests, and ownership.

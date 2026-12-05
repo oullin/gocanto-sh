@@ -6,8 +6,8 @@ description: "Why a professional team is a more honest workplace model than a fa
 tags: [leadership, teams, boundaries]
 ---
 
-The phrase “we are like a family here” often asks employees for a kind of loyalty the
-organization cannot return.
+The phrase "we are like a family here" often asks employees for a kind of loyalty the
+organisation cannot return.
 
 A family relationship is not normally conditional on a quarterly plan. Employment is. A
 company can change direction, remove a role, or decide that a person's performance does not
@@ -28,7 +28,7 @@ Clarity does not remove care. Managers should give people context, support, spec
 feedback, and a fair opportunity to improve. They should also act when a mismatch continues.
 Leaving someone indefinitely in a role where they cannot succeed is not loyalty.
 
-The same standard applies to the organization. It should keep its commitments, make
+The same standard applies to the organisation. It should keep its commitments, make
 decisions consistently, and tell people where they stand. Employees should be able to set
 boundaries and leave when the work no longer fits without being accused of betraying a
 family.

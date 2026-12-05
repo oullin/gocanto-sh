@@ -25,7 +25,7 @@ Given `storage/input/report.docx`, this command writes `storage/output/report.md
 make convert file=report.docx
 ```
 
-The Makefile validates the argument and input file, builds the Compose image if it is missing, runs MarkItDown, checks that the output exists, and prints the output path. Build and conversion logs stay quiet on success; failures include the tail of the relevant temporary log.
+The Makefile validates the argument and input file, builds the Compose image if it is missing, runs MarkItDown, checks that the output exists, and prints the output path. Build and conversion logs stay quiet on success. Failures include the tail of the relevant temporary log.
 
 ## Current setup
 
