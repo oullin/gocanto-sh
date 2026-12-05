@@ -41,9 +41,9 @@ export default defineConfig({
     titleTemplate: ":title | Gustavo Ocanto",
     description: DESCRIPTION,
 
-    // Match the landing site's behaviour: system preference by default, with a
-    // manual toggle rendered by the custom Layout (see theme/ThemeToggle.vue).
-    appearance: true,
+    // Light-only, like ollin.sh and the landing site. This also drops the
+    // VitePress boot script that reads the OS colour scheme.
+    appearance: false,
 
     // Subdomain root; posts live in posts/ but resolve at clean top-level URLs.
     base: "/",
@@ -57,7 +57,7 @@ export default defineConfig({
     // Syntax colours come from the ollin.sh palette, the same source as
     // theme/style.css.
     markdown: {
-        theme: CodeTheme.themes(),
+        theme: CodeTheme.theme(),
     },
 
     lastUpdated: true,

@@ -35,35 +35,6 @@
     border-bottom: 1px solid var(--wf-line);
 }
 
-:root[data-theme="dark"] .wf-hero {
-    --wf-bg: #141311;
-    --wf-ink: #f2f0ea;
-    --wf-muted: #a9a69c;
-    --wf-line: rgb(247 245 240 / 0.12);
-    --wf-card: #21201c;
-    --wf-card-soft: rgb(247 245 240 / 0.055);
-    --wf-blue: #bcd0ff;
-    --wf-orange: #f6c7b8;
-    --wf-badge-border: rgb(247 245 240 / 0.18);
-    --wf-badge-bg: rgb(247 245 240 / 0.08);
-    --wf-focus: rgb(247 245 240 / 0.2);
-    --wf-focus-blue: #bcd0ff;
-    --wf-tab-active-bg: rgb(247 245 240 / 0.12);
-    --wf-tab-active-border: rgb(247 245 240 / 0.32);
-    --wf-node-line: rgb(247 245 240 / 0.24);
-    --wf-canvas-veil: rgb(20 19 17 / 0.3);
-    --wf-dot: rgb(247 245 240 / 0.12);
-    --wf-chip-bg: #24231f;
-    --wf-hover-bg: rgb(247 245 240 / 0.06);
-    --wf-ink-soft: #e3e0d8;
-    --wf-card-shadow:
-        0 16px 32px rgb(0 0 0 / 0.35),
-        inset 0 1px 0 rgb(255 255 255 / 0.04);
-    --wf-cta-highlight: rgb(255 255 255 / 0.5);
-    --wf-cta-shadow: rgb(0 0 0 / 0.45);
-    --wf-cta-gradient: linear-gradient(90deg, #f6c7b8, #cfd8a8, #bcd0ff, #d68fd8, #f6c7b8);
-}
-
 .wf-hero__intro {
     border-bottom: 1px solid var(--wf-line);
     padding: 0 32px;

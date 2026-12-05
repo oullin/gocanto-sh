@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -78,8 +76,7 @@
 
 /*
  * Colour tokens follow the ollin.sh paper palette in oullin/ollin-sh,
- * src/styles/base.css. Light mode uses its values. ollin.sh has no dark mode,
- * so the dark values are warm tones built from the same hues.
+ * src/styles/base.css. The site is light-only, like ollin.sh.
  */
 :root {
     --background: #fdfdfc;
@@ -161,76 +158,7 @@
     --skeleton: rgb(33 32 28 / 0.08);
     --logo-mark-bg: #f2f0ea;
 
-    color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-    --background: #141311;
-    --foreground: #f2f0ea;
-    --card: #21201c;
-    --card-foreground: #f2f0ea;
-    --popover: #1a1916;
-    --popover-foreground: #f2f0ea;
-    --primary: #f2f0ea;
-    --primary-foreground: #141311;
-    --secondary: rgb(247 245 240 / 0.075);
-    --secondary-foreground: #f2f0ea;
-    --muted: rgb(247 245 240 / 0.075);
-    --muted-foreground: #b3b0a6;
-    --accent: rgb(247 245 240 / 0.1);
-    --accent-foreground: #f2f0ea;
-    --border: rgb(247 245 240 / 0.12);
-    --ring: rgb(247 245 240 / 0.32);
-
-    --bg-2: #1a1916;
-    --line-soft: rgb(247 245 240 / 0.06);
-    --ink-soft: #e3e0d8;
-    --muted-2: #9b988e;
-    --card-2: rgb(247 245 240 / 0.055);
-
-    /* Dark tag tones use the ollin.sh -ink tints. */
-    --green: #cfd8a8;
-    --green-bg: rgb(207 216 168 / 0.12);
-    --blue: #bcd0ff;
-    --blue-bg: rgb(188 208 255 / 0.12);
-    --amber: #f6c7b8;
-    --amber-bg: rgb(246 199 184 / 0.12);
-    --cyan: #d68fd8;
-    --cyan-bg: rgb(214 143 216 / 0.12);
-    --violet: #d68fd8;
-    --violet-bg: rgb(214 143 216 / 0.12);
-    --rose: #f6c7b8;
-    --rose-bg: rgb(246 199 184 / 0.12);
-    --rose-border: rgb(246 199 184 / 0.22);
-
-    --border-strong: rgb(247 245 240 / 0.18);
-
-    --ring-alpha: rgb(247 245 240 / 0.14);
-    --ring-alpha-hover: rgb(247 245 240 / 0.28);
-    --surface-tint: rgb(247 245 240 / 0.06);
-    --surface-tint-hover: rgb(247 245 240 / 0.1);
-    --surface-deep: #0e0d0c;
-    --section-veil: rgb(20 19 17 / 0.92);
-    --dot-grid: rgb(247 245 240 / 0.08);
-    --shadow-strong: 0 18px 48px rgb(0 0 0 / 0.36);
-
-    --btn-primary-bg-hover: #ffffff;
-    --btn-ghost-bg: rgb(247 245 240 / 0.055);
-    --btn-ghost-bg-hover: rgb(247 245 240 / 0.1);
-    --btn-ghost-ring-hover: rgb(247 245 240 / 0.28);
-
-    --cmd-surface: #1a1916;
-    --cmd-border: rgb(247 245 240 / 0.12);
-    --cmd-chip-bg: rgb(247 245 240 / 0.04);
-    --cmd-chip-bg-hover: rgb(247 245 240 / 0.08);
-    --cmd-chip-bg-active: rgb(247 245 240 / 0.12);
-    --cmd-chip-border: rgb(247 245 240 / 0.08);
-    --cmd-chip-border-active: rgb(247 245 240 / 0.18);
-
-    --skeleton: rgb(247 245 240 / 0.08);
-    --logo-mark-bg: #21201c;
-
-    color-scheme: dark;
+    color-scheme: only light;
 }
 
 @layer base {
@@ -1901,55 +1829,7 @@ button.explore-card:focus-visible {
     color: var(--foreground);
 }
 
-/* ---------- Theme toggle ---------- */
-
-.theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    border-radius: 9999px;
-    box-shadow: 0 0 0 1px var(--ring-alpha);
-}
-
-.theme-toggle__option {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 9999px;
-    color: var(--muted-2);
-    cursor: pointer;
-    transition:
-        color 120ms ease,
-        background 120ms ease,
-        box-shadow 120ms ease;
-}
-
-.theme-toggle__option input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-.theme-toggle__option:hover {
-    color: var(--foreground);
-}
-
-.theme-toggle__option.is-active {
-    color: var(--foreground);
-    background: var(--background);
-    box-shadow: 0 0 0 1px var(--border-strong);
-}
+/* ---------- Screen reader only ---------- */
 
 .sr-only {
     position: absolute;

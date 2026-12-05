@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import { CodeTheme } from "#writing/code-theme";
-import type { CodePalette } from "#writing/code-theme";
 
 /** WCAG 2.x relative luminance and contrast ratio for #rrggbb colours. */
 class Contrast {
@@ -27,13 +26,8 @@ class Contrast {
 }
 
 describe("CodeTheme", () => {
-    const palettes: ReadonlyArray<[string, CodePalette]> = [
-        ["light", CodeTheme.light],
-        ["dark", CodeTheme.dark],
-    ];
-
-    it.each(palettes)("keeps every %s token at WCAG AA on the code background", (_, palette) => {
-        const { background, ...tokens } = palette;
+    it("keeps every token at WCAG AA on the code background", () => {
+        const { background, ...tokens } = CodeTheme.light;
 
         for (const [role, colour] of Object.entries(tokens)) {
             expect(
@@ -43,12 +37,10 @@ describe("CodeTheme", () => {
         }
     });
 
-    it("builds a light and a dark Shiki theme from the palettes", () => {
-        const { light, dark } = CodeTheme.themes();
+    it("builds one light Shiki theme from the palette", () => {
+        const theme = CodeTheme.theme();
 
-        expect(light).toMatchObject({ name: "ollin-light", type: "light" });
-        expect(dark).toMatchObject({ name: "ollin-dark", type: "dark" });
-        expect(light.colors?.["editor.background"]).toBe(CodeTheme.light.background);
-        expect(dark.colors?.["editor.background"]).toBe(CodeTheme.dark.background);
+        expect(theme).toMatchObject({ name: "ollin-light", type: "light" });
+        expect(theme.colors?.["editor.background"]).toBe(CodeTheme.light.background);
     });
 });

@@ -1,13 +1,13 @@
 import type { MarkdownOptions } from "vitepress";
 
-/** The Shiki theme object accepted by VitePress for one appearance. */
+/** The Shiki theme object accepted by VitePress's `markdown.theme`. */
 export type CodeThemeRegistration = Extract<
     NonNullable<MarkdownOptions["theme"]>,
     { light: unknown }
 >["light"] &
     object;
 
-/** The token colours one appearance uses, keyed by role. */
+/** The token colours of the code-block theme, keyed by role. */
 export interface CodePalette {
     readonly background: string;
     readonly text: string;
@@ -20,12 +20,12 @@ export interface CodePalette {
 }
 
 /**
- * Builds the code-block syntax themes from the ollin.sh palette.
+ * Builds the code-block syntax theme from the ollin.sh palette.
  *
  * Keywords use the ollin.sh accent. Strings use toku, functions use hara and
- * constants and types use kuda. Light mode darkens toku and hara so every
- * token meets WCAG AA on the code-block background. Dark mode uses the
- * ollin.sh "-ink" tints.
+ * constants and types use kuda. Toku and hara are darker than ollin.sh's so
+ * every token meets WCAG AA on the code-block background. The site is
+ * light-only, like ollin.sh, so there is one theme.
  */
 export class CodeTheme {
     public static readonly light: CodePalette = {
@@ -39,33 +39,13 @@ export class CodeTheme {
         func: "#b23d1c",
     };
 
-    public static readonly dark: CodePalette = {
-        background: "#1a1916",
-        text: "#e3e0d8",
-        comment: "#a3a096",
-        punctuation: "#b3b0a6",
-        keyword: "#d68fd8",
-        string: "#cfd8a8",
-        constant: "#bcd0ff",
-        func: "#f6c7b8",
-    };
+    /** The theme passed to VitePress's `markdown.theme`. */
+    public static theme(): CodeThemeRegistration {
+        const palette = CodeTheme.light;
 
-    /** The light and dark pair passed to VitePress's `markdown.theme`. */
-    public static themes(): { light: CodeThemeRegistration; dark: CodeThemeRegistration } {
         return {
-            light: CodeTheme.build("ollin-light", "light", CodeTheme.light),
-            dark: CodeTheme.build("ollin-dark", "dark", CodeTheme.dark),
-        };
-    }
-
-    private static build(
-        name: string,
-        type: "light" | "dark",
-        palette: CodePalette,
-    ): CodeThemeRegistration {
-        return {
-            name,
-            type,
+            name: "ollin-light",
+            type: "light",
             colors: {
                 "editor.background": palette.background,
                 "editor.foreground": palette.text,

@@ -4,8 +4,8 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <meta name="robots" content="index, follow" />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfdfc" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141311" />
+        <meta name="color-scheme" content="only light" />
+        <meta name="theme-color" content="#fdfdfc" />
         <meta name="author" content="Gustavo Ocanto" />
         <meta
             name="description"
@@ -76,32 +76,10 @@
             <!--__JSONLD__-->
         </script>
 
-        <script>
-            (function () {
-                try {
-                    const stored = localStorage.getItem("theme");
-
-                    const theme =
-                        stored === "light" || stored === "dark"
-                            ? stored
-                            : window.matchMedia("(prefers-color-scheme: dark)").matches
-                              ? "dark"
-                              : "light";
-
-                    document.documentElement.dataset.theme = theme;
-                } catch (_) {
-                    document.documentElement.dataset.theme = "light";
-                }
-            })();
-        </script>
         <style>
             :root {
                 background: #fdfdfc;
                 color: #21201c;
-            }
-            :root[data-theme="dark"] {
-                background: #141311;
-                color: #f2f0ea;
             }
         </style>
     </head>
