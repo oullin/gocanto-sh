@@ -22,16 +22,15 @@ That is a delivery problem, not a documentation detail. The work here was to mak
 collection usable from the first screen, then prove that every public command worked
 through the same GitHub path a user would take.
 
-The same lesson carries into production agent systems. A plugin or tool registry is only
+The same lesson applies to production agent systems. A plugin or tool registry is only
 dependable when its manifest, permissions, activation path, visible result, and rollback
-behaviour can be verified as one distribution contract; working code in a checkout is not
+behaviour can be verified as one distribution contract. Working code in a checkout is not
 enough.
 
 ## Put the first useful command first
 
 The old documentation explained the plugins before it helped anyone run them. That is
-backwards. A README is usually opened at the exact moment somebody is deciding whether
-to try the thing.
+backwards. Most people open a README while they are deciding whether to try the thing.
 
 The root now starts with the prerequisites and copy-ready commands. To install the full
 collection, you need Herdr 0.7.4 or newer and Node.js 24.12 or newer in the Node 24
@@ -59,9 +58,9 @@ herdr plugin action invoke oullin.pane-navigation-hints.refresh
 ```
 
 The second command matters. Installing registers the plugin and its event hooks. It
-does not rewrite tabs or panes that were already open, and it should not silently change
-an existing keymap without an explicit action. `sync`, `apply`, and `refresh` bridge
-that initial state on purpose.
+does not rewrite tabs or panes that were already open, and it should not change an
+existing keymap without an explicit action. `sync`, `apply`, and `refresh` exist to
+update that initial state.
 
 Afterwards, Herdr events keep things current: tab changes re-index labels, new
 workspaces receive the keymap, and new panes receive navigation hints.
@@ -70,8 +69,8 @@ Install is not the same as activate. Document both.
 
 ## Show the result before asking for trust
 
-Terminal plugins are unusually hard to explain with prose. "Adds navigation hints" is
-technically correct and practically vague. Where do they appear? How long is the label?
+Terminal plugins are hard to explain in prose. "Adds navigation hints" is correct but
+vague. Where do they appear? How long is the label?
 Does the keybinding reference replace the terminal or open over it?
 
 Each plugin now has a screenshot captured from a real Herdr session:
@@ -81,23 +80,23 @@ Each plugin now has a screenshot captured from a real Herdr session:
 - [Pane navigation legends across split panes](https://github.com/oullin/herdr-plugins/blob/main/docs/images/pane-navigation-hints.png)
 
 These are not design mockups. I created a synthetic workspace, invoked the real plugin
-actions, and captured the resulting Herdr UI. The names are deliberately fake, and the
+actions, and captured the resulting Herdr UI. The names are fake on purpose, and the
 frames contain no real projects, private paths, command history, or user information.
 
 A mockup proves what somebody intended to build. A product screenshot proves what the
-user will actually see. For installation documentation, that distinction matters.
+user will see. For installation documentation, that distinction matters.
 
 ## The manifest is the interface
 
-Plugin actions are the public control surface. They belong next to installation, not
-buried in implementation notes.
+Plugin actions are the public controls. They belong next to installation, not hidden in
+implementation notes.
 
-The READMEs now carry action tables checked directly against each
+The READMEs now carry action tables checked against each
 `herdr-plugin.toml`:
 
 | Plugin                | Start     | Other controls      | Automatic afterwards            |
 | --------------------- | --------- | ------------------- | ------------------------------- |
-| Tab Numbers           | `sync`    | —                   | tab create, rename, move, close |
+| Tab Numbers           | `sync`    | none                | tab create, rename, move, close |
 | Tmux Keybindings      | `apply`   | `toggle`, `restore` | new workspace                   |
 | Pane Navigation Hints | `refresh` | `clear`             | new pane                        |
 
@@ -108,7 +107,7 @@ The interesting actions are not only the ones that turn features on.
 explain what remains and what does not.
 
 Reversibility is part of the interface. If the documentation makes activation obvious
-but recovery mysterious, it is incomplete.
+but recovery unclear, it is incomplete.
 
 ## Test the path users take
 
@@ -135,7 +134,7 @@ the code behind it.
 
 ## The marketplace submission is a GitHub topic
 
-Herdr's marketplace is deliberately simple. There is no submission form, review queue,
+Herdr designed its marketplace to be simple. There is no submission form, review queue,
 or separate package upload.
 
 To publish a community plugin collection:
@@ -158,7 +157,7 @@ oullin/herdr-plugins/plugins/pane-navigation-hints
 ```
 
 One repository can therefore hold related plugins without forcing users to install the
-whole collection. GitHub carries the source and trust signals, Herdr indexes the
+whole collection. GitHub hosts the source and trust signals, Herdr indexes the
 repository, and the install command selects the plugin.
 
 That is the entire marketplace delivery process. The maintenance work is keeping the
@@ -167,8 +166,8 @@ current rules in its [marketplace guide](https://herdr.dev/docs/marketplace/).
 
 ## What changed for the user
 
-No runtime code, manifests, plugin IDs, or versions changed. The release still became
-materially better.
+No runtime code, manifests, plugin IDs, or versions changed. The release still improved
+for users.
 
 | User question                 | Answer now available                                       |
 | ----------------------------- | ---------------------------------------------------------- |
@@ -179,12 +178,11 @@ materially better.
 | Can I back out?               | `restore`, `clear`, and uninstall behaviour                |
 | Where do I find it?           | One searchable marketplace collection                      |
 
-That is the practical value of this kind of work. It shortens the distance between
-interest and a working result, while making the trust boundary and exit path visible
-before installation.
+That is what this kind of work is for. It cuts the steps between interest and a working
+result, and it shows the trust boundary and the exit path before installation.
 
-Good plugin distribution should feel boring: find it, see it, install it, activate it,
-and remove it without guessing.
+Good plugin distribution is boring: find it, see it, install it, activate it, and remove
+it without guessing.
 
 ---
 

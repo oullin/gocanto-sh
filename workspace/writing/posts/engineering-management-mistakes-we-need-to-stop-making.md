@@ -10,17 +10,18 @@ Most engineering-management failures do not begin with bad intent. They begin wi
 reduce cost, recover a late project, replace an awkward system, or show visible progress.
 The mistake is choosing a response that hides the constraint instead of addressing it.
 
-## Leadership without technical judgment
+## Leadership without technical judgement
 
 A technical team does not require its manager to be the strongest programmer. It does
-require leadership that can recognize engineering risk, ask useful questions, and know when
-specialist judgment should override a convenient schedule.
+require leadership that can recognise engineering risk, ask useful questions, and know when
+specialist judgement should override a convenient schedule.
 
-Problems appear when authority and understanding are separated without a bridge. Technical
+Problems appear when authority and understanding sit with different people and nobody
+connects them. Technical
 decisions become status reports, estimates become commitments before uncertainty is known,
 and architecture is judged by how confidently it can be presented.
 
-The opposite failure is the “superman” engineer who becomes the only person trusted to
+The opposite failure is the "superman" engineer who becomes the only person trusted to
 decide, review, and repair. Output may look fast until that person is unavailable or becomes
 the queue through which every change must pass. Senior engineers should increase the number
 of people who can make sound decisions, not accumulate every decision themselves.
@@ -31,7 +32,7 @@ A team built almost entirely from junior engineers can learn quickly, but it can
 expected to supply experience it does not yet have. Mentoring, review, incident leadership,
 and architecture all consume senior attention.
 
-Contractors create a related trap when selected only by rate. The cheapest hour is not the
+Choosing contractors only by rate creates a related problem. The cheapest hour is not the
 cheapest outcome if the work needs to be rediscovered, corrected, or operated by somebody
 else. The useful comparison includes onboarding, supervision, maintainability, and transfer
 of knowledge.
@@ -57,8 +58,8 @@ the people available to operate the result.
 
 ## Complexity is often a delayed decision
 
-Technical debt cannot always win over product work, but ignoring it indefinitely converts
-delivery time into an increasingly expensive tax. The useful conversation names the
+Technical debt cannot always win over product work, but ignoring it indefinitely makes each
+delivery cost more time than the last. The useful conversation names the
 consequence: which changes are slowing down, which incidents are recurring, and what minimum
 investment changes that trajectory.
 
@@ -68,9 +69,9 @@ who avoids making a decision. A rewrite will not recover domain knowledge that n
 documented.
 
 Before adding a tool, service, role, or ceremony, ask which observed failure it removes and
-how the team will know. If the answer is only that the new shape looks more mature, the
+how the team will know. If the answer is only that the new setup looks more mature, the
 change is likely adding another system to manage.
 
 Good management makes constraints discussable, assigns decisions to people able to make
 them, and reduces the problem when the current plan cannot hold. Those practices are less
-visible than a reorganization or rewrite. They are usually more effective.
+visible than a reorganisation or rewrite. They are usually more effective.

@@ -22,7 +22,7 @@ $price = new Money('1050', new Currency('USD'));
 ```
 
 The amount uses the currency's minor unit. It should remain a string or a database integer
-whose bounds have been checked; there is no need to pass through a float.
+whose bounds you have checked. There is no need to pass it through a float.
 
 ## Store amount and currency together
 
@@ -34,8 +34,8 @@ currency_code CHAR(3) NOT NULL
 ```
 
 The application must verify that MoneyPHP's amount string fits the database column before
-casting it to a PHP integer. On a 64-bit PHP runtime, comparing decimal integer strings can
-be done without requiring BCMath:
+casting it to a PHP integer. On a 64-bit PHP runtime, you can compare decimal integer
+strings without BCMath:
 
 ```php
 <?php
@@ -103,6 +103,6 @@ Arithmetic should use Money operations and reject mixed currencies unless an exp
 exchange operation is part of the use case. Allocation and splitting also need an explicit
 remainder rule so the minor units still add up to the original amount.
 
-The same boundary applies in Go; see [Money in Go, done properly](/money-in-go-done-properly).
-The language changes, but the durable rules do not: keep amount and currency together, avoid
-floats, and make rounding and conversion visible.
+The same boundary applies in Go. See [Money in Go, done properly](/money-in-go-done-properly).
+The language changes, but the rules do not: keep amount and currency together, avoid floats,
+and make rounding and conversion visible.

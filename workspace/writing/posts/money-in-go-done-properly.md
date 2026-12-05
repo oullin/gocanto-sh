@@ -8,7 +8,7 @@ tags: [go, money, payments]
 
 Money needs more structure than a floating-point number. An amount without its currency is ambiguous, and binary floating-point is the wrong representation for values that must reconcile to a cent.
 
-[`gocanto/money`](https://github.com/gocanto/money) applies Martin Fowler's Money pattern to Go: a value contains an integer amount in minor units and a currency, while a manager performs validated arithmetic. The corresponding PHP concerns are covered in [Handling money in PHP](/handling-money-in-php).
+[`gocanto/money`](https://github.com/gocanto/money) applies Martin Fowler's Money pattern to Go. A value contains an integer amount in minor units and a currency, and a manager performs validated arithmetic. The corresponding PHP concerns are covered in [Handling money in PHP](/handling-money-in-php).
 
 ## Installation and representation
 
@@ -68,7 +68,7 @@ if err != nil {
 // 3334, 3333, 3333 minor units.
 ```
 
-Ratio allocation is available through `Allocate`. Its result should still be tested against the business rule that selected the ratios; a library cannot decide that rule for you.
+Ratio allocation is available through `Allocate`. Still test its result against the business rule that selected the ratios. A library cannot decide that rule for you.
 
 ## Parse once at the boundary
 
@@ -81,7 +81,7 @@ if err != nil {
 }
 ```
 
-The separate `parser` package recognizes symbols, currency codes, and localized separators. Its regular `ParseAmount` method returns a `float64`, while `ParseAmountWithDecimalComma` handles comma-decimal input. That makes the parser useful for interpreting user input, but the result still needs an explicit conversion policy. Do not let a parsed float become the stored representation.
+The separate `parser` package recognises symbols, currency codes and localised separators. Its regular `ParseAmount` method returns a `float64`, while `ParseAmountWithDecimalComma` handles comma-decimal input. That makes the parser useful for interpreting user input, but the result still needs an explicit conversion policy. Do not let a parsed float become the stored representation.
 
 ## Stable API and storage contracts
 
@@ -100,13 +100,13 @@ amount_minor BIGINT NOT NULL,
 currency_code CHAR(3) NOT NULL
 ```
 
-The database contract and display contract should remain separate. Store `2999` and `USD`; format `$29.99` at the edge.
+The database contract and display contract should remain separate. Store `2999` and `USD`. Format `$29.99` at the edge.
 
 ## Currency conversion
 
 The package includes an in-memory exchange-rate store and converter. Rates are accepted as `float64`, so the application must own the rate source, timestamp, precision, and rounding policy. A converted amount without those facts is not auditable.
 
-For payments, also record the original amount, converted amount, rate identifier, and time used. The Money value prevents currency-free arithmetic; it does not provide an accounting ledger.
+For payments, also record the original amount, converted amount, rate identifier, and time used. The Money value prevents currency-free arithmetic. It does not provide an accounting ledger.
 
 ## Practical rules
 
@@ -117,4 +117,4 @@ For payments, also record the original amount, converted amount, rate identifier
 - Put integer minor units and currency codes on storage and wire boundaries.
 - Treat formatting as presentation, never as the source of truth.
 
-These rules matter more than the choice of package. The package earns its place by making the rules harder to bypass.
+These rules matter more than the choice of package. The package is worth using because it makes the rules harder to bypass.

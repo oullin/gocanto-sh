@@ -27,7 +27,7 @@ directories.
 That gave updates one owner, but it also made link ownership part of the design. A tool that
 manages filesystem links must be able to distinguish its own links from a developer's file or
 an unrelated symlink. Replacing an unknown path because it occupies the desired destination
-is not a convenience; it is data loss.
+is not a convenience. It is data loss.
 
 The current implementation records provenance for each managed link and refuses foreign or
 changed paths. That is stricter than the first version, which treated complete agent
@@ -38,11 +38,11 @@ the feature rather than cleanup after it.
 
 Install and audit operations used containers to pin their toolchains and avoid requiring
 every scanner or registry client on the host. This improves repeatability, but a container is
-not automatically a security boundary.
+not by itself a security boundary.
 
-In particular, mounting `docker.sock` gives a process control over the host Docker daemon.
-Any workflow that does so should name that capability, require an explicit opt-in, and avoid
-presenting “runs in Docker” as equivalent to isolation.
+Mounting `docker.sock` gives a process control over the host Docker daemon. Any workflow that
+does so should name that capability, require an explicit opt-in, and avoid presenting "runs in
+Docker" as equivalent to isolation.
 
 The audit path combined behavioural checks with YARA rules and failed when it found a
 problem. Scanning was a gate before use, not proof that arbitrary instructions were safe.
@@ -50,7 +50,7 @@ Review, source trust, least privilege, and a reversible install path remained ne
 
 ## Why Go fitted the first version
 
-The CLI mostly dealt with paths, links, command execution, manifests, and release artifacts.
+The CLI mostly dealt with paths, links, command execution, manifests, and release artefacts.
 Go provided a small deployable binary and enough standard-library support to keep those
 operations explicit.
 
@@ -61,7 +61,7 @@ The language mattered less than the contracts:
 - provenance for everything the tool creates;
 - validation and unmount operations that refuse ambiguous ownership;
 - local execution by default;
-- pinned dependencies for containerized operations.
+- pinned dependencies for containerised operations.
 
 The first version solved duplication. Later work showed that a dependable manager also needs
 to own discovery, compatibility, provenance, and removal. That progression is the useful part

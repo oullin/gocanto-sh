@@ -32,7 +32,7 @@ even := numbers.
 fmt.Println(even.All()) // [2 4]
 ```
 
-Transformations return new collections, so this pipeline does not modify `numbers`. That behaviour is verified in the package tests and is the main semantic difference from helpers that mutate a slice in place.
+Transformations return new collections, so this pipeline does not modify `numbers`. The package tests verify that behaviour, and it is the main semantic difference from helpers that mutate a slice in place.
 
 ## Why `Map` is a function
 
@@ -44,9 +44,9 @@ labels := collection.Map(even, func(value int, _ int) string {
 })
 ```
 
-This is not an imitation of Laravel's method surface. It is the constraint that keeps the result type known at compile time.
+This is not an imitation of Laravel's methods. It is the constraint that keeps the result type known at compile time.
 
-## The packages that actually exist
+## The packages that exist
 
 The repository currently separates five concerns:
 
@@ -68,7 +68,7 @@ The package documentation includes the current constructors and terminal operati
 
 ## Where it fits
 
-A collection is useful when a chain tells the story better than its loops:
+A collection is useful when a chain reads more clearly than the equivalent loops:
 
 ```go
 active := collection.Collect(accounts).
@@ -79,4 +79,4 @@ active := collection.Collect(accounts).
 
 Keep an ordinary loop when it needs early returns, accumulates several results, or carries domain-specific state. Fluent syntax should expose the operation, not conceal it.
 
-The practical test is simple: can a reader understand allocation, ordering, and failure behaviour from the call site? If the chain makes those facts less visible, the loop is the better Go.
+The practical test is whether a reader can understand allocation, ordering, and failure behaviour from the call site. If the chain makes those facts less visible, the loop is the better Go.

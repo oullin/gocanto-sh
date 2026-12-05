@@ -10,9 +10,9 @@ In April 2026, Oullin published [`inertia-go`](https://github.com/oullin/inertia
 
 ## The problem it addresses
 
-A separately deployed API and browser application can be the right design. It is also a cost: two routers, a public data contract, duplicated validation concerns, and coordination across two release paths.
+A separately deployed API and browser application can be the right design. It is also a cost: two routers, a public data contract, duplicated validation, and coordination across two release paths.
 
-Inertia keeps routing, authorization, and data loading on the server. A handler names a frontend component and supplies its props. The first request receives an HTML shell; subsequent Inertia visits receive a page object that the client uses to replace the current component.
+Inertia keeps routing, authorisation, and data loading on the server. A handler names a frontend component and supplies its props. The first request receives an HTML shell. Later Inertia visits receive a page object that the client uses to replace the current component.
 
 That fits applications where one team owns the server and browser code together. It is less suitable when mobile or third-party clients need an independent API, or when the frontend must ship on its own cadence.
 
@@ -27,7 +27,7 @@ The useful part is not the `Render` method by itself. A server adapter also has 
 - convert redirects after state-changing requests where required; and
 - produce external-location responses in the form expected by the client.
 
-The current repository contains separate packages for the core renderer, protocol types, prop resolution, middleware, response rendering, and test assertions. Those boundaries are more useful evidence than the original claim of “full compliance”: they make each behaviour inspectable and testable against the [Inertia protocol](https://inertiajs.com/the-protocol).
+The current repository contains separate packages for the core renderer, protocol types, prop resolution, middleware, response rendering, and test assertions. Those boundaries are more useful evidence than the original claim of "full compliance". They make each behaviour inspectable and testable against the [Inertia protocol](https://inertiajs.com/the-protocol).
 
 ## Current installation and API
 
@@ -75,11 +75,11 @@ func main() {
 }
 ```
 
-The adapter works at the `net/http` boundary, so routers that compose `http.Handler` can use the same middleware. The current API also includes typed prop helpers for deferred, optional, merge, and once-only values. Those are worth adopting only when the corresponding client behaviour is part of the application; they are not reasons to complicate a simple page.
+The adapter works at the `net/http` boundary, so routers that compose `http.Handler` can use the same middleware. The current API also includes typed prop helpers for deferred, optional, merge, and once-only values. Those are worth adopting only when the corresponding client behaviour is part of the application. They are not reasons to complicate a simple page.
 
 ## Running the repository demo
 
-The repository includes a Go API and frontend demo. From a checkout with Go 1.26, Node, and pnpm available:
+The repository includes a Go API and frontend demo. From a checkout with Go 1.26, Node, and pnpm available, run:
 
 ```sh
 pnpm install

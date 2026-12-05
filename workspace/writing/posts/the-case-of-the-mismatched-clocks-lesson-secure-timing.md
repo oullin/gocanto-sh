@@ -10,8 +10,8 @@ A signed request can have a valid HMAC and still be rejected because the sender 
 disagree about time.
 
 That was the failure in an Oullin request-signing path. The client signed a timestamp with the
-body. The server recomputed the signature successfully, then rejected the request because its
-clock placed the timestamp outside the allowed freshness window.
+body. The server recomputed the signature and it matched. The server then rejected the request
+because its clock placed the timestamp outside the allowed freshness window.
 
 The security check was working. The operational system around it was not.
 
@@ -36,7 +36,7 @@ webhook treatment is in [Signed webhooks done right](/signed-webhooks).
 ## The incident was a clock problem
 
 The confusing symptom was an authentication failure even though the client secret and body
-were correct. Logging only “signature rejected” made a freshness failure look like forgery.
+were correct. Logging only "signature rejected" made a freshness failure look like forgery.
 
 The useful diagnostic values were:
 
@@ -48,15 +48,15 @@ The useful diagnostic values were:
 
 Secrets and raw signed bodies do not belong in those logs.
 
-Once the two hosts were synchronized, the requests succeeded without weakening the window or
+Once the two hosts were synchronised, the requests succeeded without weakening the window or
 changing the signature algorithm.
 
 ## Controls around the verifier
 
 The verifier should reject timestamps too far in either direction. A request from the future
-can indicate clock skew just as clearly as an old request does.
+can indicate clock skew as clearly as an old request does.
 
-Hosts should synchronize through an operating-system time service and alert when offset
+Hosts should synchronise through an operating-system time service and alert when the offset
 exceeds an operational threshold smaller than the signature tolerance. That catches drift
 before it becomes an application outage.
 

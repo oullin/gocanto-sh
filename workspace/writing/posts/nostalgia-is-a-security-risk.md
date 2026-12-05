@@ -12,8 +12,8 @@ less connected childhood as the answer to every problem created by today's inter
 I started thinking about this after reading an
 [Economist article about older adults and screen time](https://www.economist.com/leaders/2025/10/23/never-mind-your-childrens-screen-time-worry-about-your-parents).
 The response I heard was about children at dinner tables, board games, and time lost to
-technology companies. Those are real concerns, but they do not answer the article's point:
-digital harm is not confined to children.
+technology companies. Those are real concerns, but they do not answer the article's point,
+which is that digital harm is not confined to children.
 
 ## Vulnerability changes with the audience
 
@@ -24,18 +24,18 @@ urgent request appear to come from someone they know.
 A 2019 study of Facebook use during the 2016 US election found that sharing links from
 domains classified as false was concentrated among older users. The result does not mean age
 alone explains susceptibility, and it should not be used to stereotype a whole group. It
-does show why digital-literacy work should not stop at schools:
+does show why digital-literacy work should not stop at schools. The study is
 [Less than you think: Prevalence and predictors of fake news dissemination on Facebook](https://www.science.org/doi/10.1126/sciadv.aau4586).
 
 Children still need privacy controls, age-appropriate products, and adults who model healthy
 behaviour. Older adults may need clearer fraud warnings, trusted recovery channels, help
-checking sources, and financial institutions that recognize social-engineering patterns.
+checking sources, and financial institutions that recognise social-engineering patterns.
 These are different threat models, not competing moral causes.
 
 ## The problem with the golden-age answer
 
-Nostalgia compresses the past into a tidy standard that did not exist for everyone. “People
-used to talk to each other” does not tell us how to handle a cloned voice asking a retiree
+Nostalgia compresses the past into a tidy standard that did not exist for everyone. "People
+used to talk to each other" does not tell us how to handle a cloned voice asking a retiree
 for an emergency transfer. It shifts the discussion from a present control problem to a
 general complaint about modern life.
 

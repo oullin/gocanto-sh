@@ -20,7 +20,7 @@ The current deployment no longer sends the browser-facing relay through every st
 
 ## The symptoms
 
-The first direct request from the web container to the mTLS listener failed with `unknown ca`. After the certificates were synchronized, the end-to-end request returned `421 Misdirected Request`. Fixing that exposed a `404` from the Go API.
+The first direct request from the web container to the mTLS listener failed with `unknown ca`. After the certificates were synchronised, the end-to-end request returned `421 Misdirected Request`. Fixing that exposed a `404` from the Go API.
 
 Those responses were sequential clues, not three versions of the same fault:
 
@@ -32,7 +32,7 @@ Starting at the browser would have hidden that progression. Each hop needed to b
 
 ## First: establish certificate trust
 
-The web proxy needed the client certificate, its private key, and the CA used by the API-side listener. The files mounted into the two Compose projects had drifted.
+The web proxy needed the client certificate, its private key, and the CA used by the API-side listener. The files mounted into the two Compose projects no longer matched.
 
 After replacing the stale bundle, we tested from inside the web container:
 
@@ -44,7 +44,7 @@ curl -v \
     https://oullin_proxy_prod:8443/api/generate-signature
 ```
 
-This separated network resolution and certificate validation from the outer proxy rules. Certificate files remained read-only mounts; they were not copied into an image layer.
+This separated network resolution and certificate validation from the outer proxy rules. Certificate files remained read-only mounts. They were not copied into an image layer.
 
 ## Second: align SNI and Host
 
@@ -93,11 +93,11 @@ handle @signature {
 
 The duplicated prefix was the source of the `404`. Logging the URI immediately before each `reverse_proxy` made that visible.
 
-`handle_path` strips its matched prefix automatically. That is convenient, but combining it with a later rewrite can make the final URI hard to infer. The [Caddy `handle_path` documentation](https://caddyserver.com/docs/caddyfile/directives/handle_path) is worth reading alongside the adapted configuration, not after deployment.
+`handle_path` strips its matched prefix. That is convenient, but combining it with a later rewrite can make the final URI hard to infer. The [Caddy `handle_path` documentation](https://caddyserver.com/docs/caddyfile/directives/handle_path) is worth reading alongside the adapted configuration, not after deployment.
 
 ## Handler order and method guards
 
-The relay accepted only the method needed by the signing endpoint. Preflight and POST handlers came before a fallback that returned `405`; the private listener returned `403` for every path outside its allowlist.
+The relay accepted only the method needed by the signing endpoint. Preflight and POST handlers came before a fallback that returned `405`. The private listener returned `403` for every path outside its allowlist.
 
 That order matters because a broad proxy can make a protected route public even when a more specific matcher exists elsewhere in the file. The final checks covered both allowed and denied requests.
 

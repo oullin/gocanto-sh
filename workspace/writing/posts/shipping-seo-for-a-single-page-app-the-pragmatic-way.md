@@ -28,7 +28,7 @@ contracts used by the API. It then rendered an embedded HTML template containing
 - JSON-LD describing the page;
 - the relevant content for a crawler or preview client.
 
-The output was written into the frontend artifact. Caddy selected it for known crawler user
+The output was written into the frontend artefact. Caddy selected it for known crawler user
 agents while normal browser traffic received the SPA.
 
 The useful design choice was reuse. A second set of handwritten SEO fixtures would have
@@ -40,7 +40,8 @@ to the data the reader-facing application used.
 The generator ran as a CLI task. Production requests did not start an application renderer
 or call the API to build metadata on demand.
 
-That made the serving path cheap and cacheable, but it moved freshness into deployment. A
+That made the serving path cheap and cacheable, but the pages were only as fresh as the last
+deployment. A
 content change did not exist publicly until the generator and frontend were rebuilt
 together. The build therefore had to fail when required metadata or output paths were
 missing.
@@ -50,7 +51,7 @@ canonical and social URLs should never depend on the build machine's hostname.
 
 ## The trade-off was two representations
 
-The SPA and crawler HTML represented the same page through different artifacts. That creates
+The SPA and crawler HTML represented the same page through different artefacts. That creates
 several obligations:
 
 - route coverage must match;
@@ -71,6 +72,6 @@ The general lesson is not that every SPA should add a crawler branch. It is to c
 smallest rendering path that gives readers and machines the same meaningful content.
 
 For an existing SPA with a stable deployment pipeline, build-time HTML can be a lower-risk
-bridge than adding runtime SSR. For a content-heavy site starting fresh, generating the
-actual reader pages ahead of time is usually simpler because there is only one representation
+step than adding runtime SSR. For a content-heavy site starting fresh, generating the
+reader pages ahead of time is usually simpler because there is only one representation
 to keep correct.

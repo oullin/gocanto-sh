@@ -30,8 +30,8 @@ posts, tags, profile data, and a small publishing interface. PostgreSQL stored t
 content and metadata.
 
 Local and production deployments used Docker Compose. The files were not identical, but the
-service boundaries were close enough that networking, health checks, and storage paths could
-be exercised before deployment.
+service boundaries were close enough that I could test networking, health checks, and storage
+paths before deployment.
 
 ## Publishing was a coordinated operation
 
@@ -53,7 +53,7 @@ crawlers. Every title, canonical URL, and post route had to agree across them.
 
 ## Caddy made the boundaries visible
 
-The production edge was deliberately small:
+I kept the production edge small:
 
 ```text
 oullin.io {
@@ -96,7 +96,7 @@ sitemap entry, search document, and raw Markdown resource in one build.
 
 The first stack was not wasted work. It produced several reusable Go and infrastructure
 projects and made the simplification evidence-based. Its most useful outcome was learning
-which parts of owning the wheel were about the product and which were maintenance for its own
+which parts of owning the stack served the product and which were maintenance for its own
 sake.
 
 The historical repositories remain available at

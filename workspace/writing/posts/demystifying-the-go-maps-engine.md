@@ -2,7 +2,7 @@
 title: Demystifying the Go map
 date: 2025-11-22
 updated: 2026-07-27
-description: "How Go's current Swiss-table map implementation organizes control bytes, groups, probing, and growth, and how it differs from the older bucket design."
+description: "How Go's current Swiss-table map implementation organises control bytes, groups, probing, and growth, and how it differs from the older bucket design."
 tags: [go, runtime, data-structures]
 ---
 
@@ -10,8 +10,8 @@ The implementation behind Go's built-in `map` changed in Go 1.24. Articles that 
 `hmap`, eight-entry buckets, overflow chains, and incremental bucket evacuation describe the
 older runtime, not the map a current Go program uses.
 
-Go now uses a design based on Swiss Tables. The language-level contract did not change:
-lookups, assignments, deletion, comparability rules, and deliberately unspecified iteration
+Go now uses a design based on Swiss Tables. The language-level contract did not change.
+Lookups, assignments, deletion, comparability rules, and deliberately unspecified iteration
 order still behave as Go defines them. The implementation changed how the runtime finds and
 stores entries.
 
@@ -44,8 +44,8 @@ uses the key type's equality operation before returning a value.
 ## Lookup stops at an empty slot
 
 If the first group contains no matching candidate, the table follows its probe sequence to
-another group. It continues past occupied and deleted slots. A truly empty slot terminates
-the search because an entry following the same probe sequence could not have been inserted
+another group. It continues past occupied and deleted slots. An empty slot ends the
+search because an entry following the same probe sequence could not have been inserted
 beyond that point.
 
 Deleted slots are therefore different from empty slots. A deletion leaves a tombstone where
@@ -79,5 +79,5 @@ compact keys can still matter. But code should not assume a specific group size,
 sequence, memory layout, or growth threshold will remain unchanged.
 
 The older bucket design was a useful engineering solution. Swiss Tables are the current one.
-Knowing which generation an explanation refers to is more important than memorizing either
+Knowing which generation an explanation refers to is more important than memorising either
 layout.

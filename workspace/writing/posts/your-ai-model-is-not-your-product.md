@@ -24,8 +24,8 @@ be, and how the system records where an answer came from. Retrieval that ignores
 document permissions is a data leak with a fluent interface.
 
 **Orchestration.** How prompts, tools, retries, structured outputs, and model calls form one
-operation. The application should own state and policy. The model may propose an action; it
-should not decide whether it is authorized to perform it.
+operation. The application should own state and policy. The model may propose an action. It
+should not decide whether it is authorised to perform it.
 
 **Application.** The workflow in which the output becomes useful. A draft that a person can
 review is a different product from an autonomous mutation. The interface should make
@@ -39,9 +39,9 @@ prompt is not evidence that the system will behave predictably across a release.
 ## Models should be replaceable
 
 This does not mean every model is interchangeable. Capability, context limits, tool use,
-price, and regional availability can materially affect the design.
+price, and regional availability can change the design.
 
-It means the business contract should not be “whatever this model usually says.” Put typed
+It means the business contract should not be "whatever this model usually says." Put typed
 inputs and outputs around the call. Validate domain rules after parsing. Record the model and
 prompt version. Keep provider-specific details at an adapter boundary where practical.
 
@@ -54,9 +54,9 @@ The clearest design question is what happens after the model responds.
 
 If the answer is displayed as a suggestion, provenance and a correction path may be enough.
 If it changes a payment, sends a message, or alters production configuration, the system
-needs identity, authorization, idempotency, an approval policy, and an audit record that do
-not depend on the model's own judgment.
+needs identity, authorisation, idempotency, an approval policy, and an audit record that do
+not depend on the model's own judgement.
 
-The model is important. It is simply not the whole product. The durable work is turning a
+The model is important. It is not the whole product. The durable work is turning a
 probabilistic capability into a bounded workflow that remains useful when an answer is wrong,
 a dependency fails, or the model changes.
