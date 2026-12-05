@@ -18,7 +18,7 @@ const { proofAvatars, proofLoaded, proofSkeletons, testimonialCount } = useTesti
                     <span class="wf-badge__new">
                         <Handshake class="size-3.5" aria-hidden="true" />
                     </span>
-                    <span>Open to work · Fractional CTO · Principal Engineer</span>
+                    <span>Principal Engineer</span>
                 </span>
 
                 <h1 id="hero-title" class="wf-hero__title">
