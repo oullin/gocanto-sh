@@ -8,9 +8,8 @@ import { SemanticSearch, WritingIndexSearch } from "#writing/search";
 import type { Nullable, TopicSelection } from "#writing/search";
 import type { Post } from "#writing/posts";
 import SearchBox from "#writing/theme/SearchBox.vue";
-import ThemeToggle from "#writing/theme/ThemeToggle.vue";
 
-// Implements the "Blog Home" design: a dark editorial index with a sticky
+// Implements the "Blog Home" design: an editorial index with a sticky
 // author rail (identity, topic counts, "Now" card) and a promoted latest post
 // above a dense archive list. Articles retain their existing header, reading
 // progress, TOC, related posts, and footer.
@@ -275,7 +274,6 @@ const year = new Date().getFullYear();
                 </div>
 
                 <div class="wr-rail-bottom">
-                    <ThemeToggle />
                     <!-- Force native navigation; VitePress otherwise treats .rss as a page route. -->
                     <a
                         class="wr-subscribe"
@@ -382,7 +380,6 @@ const year = new Date().getFullYear();
                     <div class="wr-search">
                         <SearchBox />
                     </div>
-                    <ThemeToggle />
                 </header>
 
                 <main class="wr-article-wrap">

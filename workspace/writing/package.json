@@ -11,6 +11,8 @@
         "#writing/analytics/writing-analytics": "./.vitepress/analytics/writing-analytics.ts",
         "#writing/bundle": "./.vitepress/bundle/index.ts",
         "#writing/bundle/writing-bundle": "./.vitepress/bundle/writing-bundle.ts",
+        "#writing/code-theme": "./.vitepress/code-theme/index.ts",
+        "#writing/code-theme/code-theme": "./.vitepress/code-theme/code-theme.ts",
         "#writing/posts": "./.vitepress/posts/index.ts",
         "#writing/posts/posts": "./.vitepress/posts/posts.ts",
         "#writing/posts/types": "./.vitepress/posts/types.ts",
