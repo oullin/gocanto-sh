@@ -407,12 +407,12 @@ const year = new Date().getFullYear();
                                             currentPost.modifiedAt !== currentPost.date.raw
                                         "
                                     >
-                                        <span class="wr-sep" aria-hidden="true">/</span>
+                                        <span class="wr-sep">/</span>
                                         <span>Updated {{ currentPost.modifiedAt }}</span>
                                     </template>
-                                    <span class="wr-sep" aria-hidden="true">/</span>
+                                    <span class="wr-sep">/</span>
                                     <span>{{ currentPost?.readingTime }} read</span>
-                                    <span class="wr-sep" aria-hidden="true">/</span>
+                                    <span class="wr-sep">/</span>
                                     <span>Gustavo Ocanto</span>
                                 </div>
                             </header>

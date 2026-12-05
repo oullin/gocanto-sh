@@ -942,7 +942,7 @@ body {
 }
 
 .wr-article__meta .wr-sep {
-    color: var(--wr-line-4);
+    color: var(--wr-faint);
 }
 
 /* Aside / TOC */
