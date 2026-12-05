@@ -255,7 +255,7 @@ export const otherRecommendations = [
     },
     {
         uuid: "b5b4cff9-156e-4296-974e-0c4f0437e31d",
-        relation: "Marco work with Gus in the same team.",
+        relation: "Marco worked with Gus in the same team.",
         text: "Professional worker, fast learner, enjoyable to work with. Highly analyzer of low level code, always approaching methodology with security first.",
         person: {
             avatar: "recommendation/marco.jpeg",

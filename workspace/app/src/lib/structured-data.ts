@@ -121,7 +121,7 @@ export class StructuredDataBuilder {
                     "@type": "ProfilePage",
                     "@id": `${SITE_URL}#profile-page`,
                     url: SITE_URL,
-                    name: `${profile.data.name} — Software Architect for Regulated Systems`,
+                    name: `${profile.data.name}: Software Architect for Regulated Systems`,
                     mainEntity: { "@id": PERSON_ID },
                     ...(profile.data.updated_at ? { dateModified: profile.data.updated_at } : {}),
                 },
