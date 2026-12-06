@@ -18,7 +18,7 @@ export const bio = {
             { key: "Originally from", value: "Venezuela · Singaporean citizen" },
             { key: "Years shipping", value: "20+" },
             { key: "Languages", value: "English · Spanish" },
-            { key: "Open to", value: "Fractional CTO · Architecture reviews · Select full-time" },
+            { key: "Open to", value: "Architecture reviews · Select full-time" },
             { key: "Not open to", value: "Agency cycles · Crypto · Surveillance work" },
         ],
     },

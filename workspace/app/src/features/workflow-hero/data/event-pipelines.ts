@@ -72,7 +72,7 @@ export const eventPipelinesPayload: WorkflowPayload = {
             icon: DatabaseZap,
             title: "Consumer and DLQ",
             description:
-                "kuda.sh generates the Go pipeline with offset handling, idempotent writes, back-pressure, and replay tooling.",
+                "The agent generates the Go pipeline with offset handling, idempotent writes, back-pressure, and replay tooling.",
             details: [
                 { text: "Exactly-once consumer option" },
                 { text: "DLQ with full failure context" },

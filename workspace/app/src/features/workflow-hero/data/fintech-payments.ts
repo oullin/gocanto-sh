@@ -75,7 +75,6 @@ export const fintechPaymentsPayload: WorkflowPayload = {
             labelIcon: PenLine,
             icon: CreditCard,
             title: "Provider and stack",
-            titleMeta: "hara.sh",
             description:
                 "The input is Stripe, Adyen, NETS or any provider with a documented API, delivered in Go and TypeScript.",
             delay: "early",
@@ -101,7 +100,7 @@ export const fintechPaymentsPayload: WorkflowPayload = {
             icon: Wand2,
             title: "Generate integration",
             description:
-                "hara.sh emits a typed module, client SDK, OpenAPI contract, Postman collection, and sandbox tests.",
+                "The agent emits a typed module, client SDK, OpenAPI contract, Postman collection, and sandbox tests.",
             details: [
                 { text: "Go module + TypeScript client" },
                 { text: "OpenAPI 3.1 + Postman" },
