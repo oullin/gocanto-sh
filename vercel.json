@@ -29,6 +29,16 @@
     ],
     "rewrites": [
         {
+            "source": "/api/search/query",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "writing(-preview)?\\.gocanto\\.sh"
+                }
+            ],
+            "destination": "https://writing-search.ollin.workers.dev/api/search/query"
+        },
+        {
             "source": "/(.*)",
             "has": [
                 {

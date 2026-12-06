@@ -123,9 +123,11 @@ What the numbers say:
 - **No deploy.** The live sites keep the old behaviour until this merges.
 - **Resubmit the writing sitemap** in Search Console after deploy, so Google
   reads the corrected dates.
-- **`www.gocanto.sh` redirects with 307.** A temporary redirect tells search
-  engines the `www` host may come back. Set the domain redirect to 308 in the
-  Vercel project's domain settings. It is not in `vercel.json`.
+- **`www.gocanto.sh` redirected with 307.** The host was not attached to the
+  Vercel project, so Vercel answered it with a temporary redirect, which tells
+  search engines the `www` host may come back. On 6 Dec 2026 it was attached
+  to the `gocanto-sh` project with a 308 redirect to `gocanto.sh`. This lives
+  in the project's domain settings, not in `vercel.json`.
 - **Trailing-slash URLs return 200.** The canonical tag already points at the
   URL without the slash, so search engines fold the two together. ollin.sh
   redirects instead. `"trailingSlash": false` in `vercel.json` would do the
@@ -140,9 +142,12 @@ What the numbers say:
   CSP blocked the inline theme script because its allowed hash did not match
   the script. Pull request #70 removed the script, a follow-up removed the
   hash, and the profile SEO guard now fails the build if an inline script
-  comes back. On every post, the semantic search client calls
-  `/api/search/query`, which `vercel.json` does not route anywhere, so it
-  returns 404 and the page falls back to tag-based related posts.
+  comes back. On every post, the semantic search client called
+  `/api/search/query`, which `vercel.json` did not route anywhere, so it
+  returned 404 and the page fell back to tag-based related posts. A rewrite
+  now proxies that one path to the `writing-search` Worker on
+  `writing-search.ollin.workers.dev`. The Worker's index route stays off the
+  site.
 - **Post dates after the copy edit.** If the December copy edit counts as an
   update, bump `updated` in each post's frontmatter. The page, the JSON-LD and
   the sitemap will then agree on the new date.
