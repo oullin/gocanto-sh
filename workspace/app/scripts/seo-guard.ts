@@ -34,6 +34,16 @@ class AppSeoGuard {
         this.assertCount(html, /<link rel="canonical"/g, 1, path, "canonical");
         this.assertCount(html, /<script type="application\/ld\+json">/g, 1, path, "JSON-LD");
 
+        // The profile CSP in vercel.json allows no inline scripts, so the
+        // browser would block one here. JSON-LD is data and is not executed.
+        const inline = html.match(/<script(?![^>]*\ssrc=)(?![^>]*application\/ld\+json)[^>]*>/g);
+
+        if (inline) {
+            throw new Error(
+                `[seo-guard] ${path} has ${inline.length} inline script(s) that the CSP blocks`,
+            );
+        }
+
         if (!html.includes(`href="${canonical}"`)) {
             throw new Error(`[seo-guard] ${path} does not self-canonicalize to ${canonical}`);
         }
