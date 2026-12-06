@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, Handshake } from "lucide-vue-next";
+import { ArrowUpRight, CodeXml } from "lucide-vue-next";
 import { Button } from "#app/components/ui/button";
 import { profile } from "@gocanto/store";
 
@@ -16,7 +16,7 @@ const { proofAvatars, proofLoaded, proofSkeletons, testimonialCount } = useTesti
             <div class="wf-hero__copy">
                 <span class="wf-badge">
                     <span class="wf-badge__new">
-                        <Handshake class="size-3.5" aria-hidden="true" />
+                        <CodeXml class="size-3.5" aria-hidden="true" />
                     </span>
                     <span>Principal Engineer</span>
                 </span>
